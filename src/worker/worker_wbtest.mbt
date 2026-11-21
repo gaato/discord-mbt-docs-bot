@@ -52,7 +52,7 @@ async test "Worker signature promise rejects malformed keys and signatures" {
 
 ///|
 async test "Worker PING returns PONG and finishes background without REST" {
-  let controller = @js_async.AbortController::new()
+  let controller = @js_async.AbortController()
   let body =
     #|{"type":1,"id":"123456789012345678","application_id":"987654321098765432","token":"test-interaction-token","version":1}
   let dispatch = start_interaction("test-token", body, controller.signal())
