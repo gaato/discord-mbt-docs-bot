@@ -87,6 +87,7 @@ async fn run_interaction(
 /// The `response` property resolves with `{ kind, body }` as soon as the
 /// initial Discord callback is known. The `background` property resolves only
 /// after the endpoint's task group and every deferred handler have completed.
+#export_name("start_interaction")
 pub fn start_interaction(
   token : String,
   body : String,
@@ -108,6 +109,7 @@ pub fn start_interaction(
 
 ///|
 /// Expose the JS-only facade signature verifier as a JavaScript promise.
+#export_name("verify_signature")
 pub fn verify_signature(
   public_key : String,
   signature : String,

@@ -15,17 +15,15 @@ warnings = "-29"
 
 supported_targets = "js"
 
+// The build is an ES module that the Worker host imports.
+pkgtype(kind: "foreign_library")
+
 options(
   "allow-experimental-packages": [
     "moonbitlang/core/async",
     "moonbitlang/core/async/aqueue",
     "moonbitlang/core/async/js_async",
   ],
-  link: {
-    "js": {
-      "exports": [ "start_interaction", "verify_signature" ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
   targets: { "worker.mbt": [ "js" ] },
 )
