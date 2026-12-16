@@ -13,5 +13,5 @@ preferred_target = "native"
 warnings = "-implicit_impl_as_method"
 
 import {
-  "gaato/discord@0.19.2",
+  "gaato/discord@0.20.0",
 }

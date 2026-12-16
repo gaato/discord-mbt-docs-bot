@@ -2,7 +2,7 @@
 
 ///|
 /// The gaato/discord release both indexes were generated from.
-pub const DISCORD_VERSION : String = "0.19.2"
+pub const DISCORD_VERSION : String = "0.20.0"
 
 ///|
 pub let sections : Array[Section] = [
@@ -2695,9 +2695,9 @@ pub let sections : Array[Section] = [
       #|
       #|```mbt check
       #|///|
-      #|pub struct FeedbackFeature {
-      #|  priv config_ : FeedbackConfig
-      #|  priv mut stored_ : Int32
+      #|struct FeedbackFeature {
+      #|  config_ : FeedbackConfig
+      #|  mut stored_ : Int32
       #|}
       #|
       #|///|

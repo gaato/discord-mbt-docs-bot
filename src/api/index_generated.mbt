@@ -472,15 +472,6 @@ let entries_0 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "App",
-    kind: "struct",
-    signature: "pub struct App {\n  // private fields\n}",
-    doc: "Validated, immutable application declarations shared by gateway and HTTP\nexecutors. Build one with `AppBuilder::build`; every `App` has passed\nvalidation, so executors and `attach` never see an invalid declaration.",
-    file: "discord/src/app/app.mbt",
-    line: 115,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "App::attach",
     kind: "fn",
     signature: "pub fn App::attach(Self, @framework.Framework, client~ : @http.Client, application_id~ : @model.Id[@model.ApplicationMarker], waiter? : async (String, @model.Id[@model.UserMarker]?, Int32?) -> @framework.ComponentCtx?, latency_ms? : () -> Int64?, intake? : HandlerIntake) -> AppCtx",
@@ -541,15 +532,6 @@ let entries_0 : Array[ApiEntry] = [
     doc: "Emit a structured warning through the app's warning hook.",
     file: "discord/src/app/app.mbt",
     line: 953,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "AppBuilder",
-    kind: "struct",
-    signature: "pub struct AppBuilder {\n  // private fields\n}",
-    doc: "Collects application declarations: commands, component and modal routes,\nautocomplete handlers, middleware, and failure hooks. `build` validates\nthem into an immutable `App`.",
-    file: "discord/src/app/app.mbt",
-    line: 97,
   },
   {
     pkg: "gaato/discord/app",
@@ -670,15 +652,6 @@ let entries_0 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "AppCtx",
-    kind: "struct",
-    signature: "pub struct AppCtx {\n  // private fields\n}",
-    doc: "Transport-neutral services available to interaction handlers.\n\nExecutors construct these values; the public API exposes read-only\naccessors.",
-    file: "discord/src/app/ctx.mbt",
-    line: 6,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "AppCtx::application_id",
     kind: "fn",
     signature: "pub fn AppCtx::application_id(Self) -> @model.Id[@model.ApplicationMarker]",
@@ -730,15 +703,6 @@ let entries_0 : Array[ApiEntry] = [
     doc: "",
     file: "discord/src/app/admission.mbt",
     line: 1,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "CheckCtx",
-    kind: "struct",
-    signature: "pub struct CheckCtx {\n  // private fields\n}",
-    doc: "Read-only context passed to command checks before argument decoding and\nhandler execution.",
-    file: "discord/src/app/check.mbt",
-    line: 4,
   },
   {
     pkg: "gaato/discord/app",
@@ -892,24 +856,6 @@ let entries_0 : Array[ApiEntry] = [
     doc: "Which command scope a synchronization targets.",
     file: "discord/src/app/app.mbt",
     line: 4,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "Command[A]",
-    kind: "struct",
-    signature: "pub struct Command[A] {\n  // private fields\n}",
-    doc: "An application-command definition with a context-aware decoder.",
-    file: "discord/src/app/command.mbt",
-    line: 49,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "ComponentDeferredCtx",
-    kind: "struct",
-    signature: "pub struct ComponentDeferredCtx {\n  // private fields\n}",
-    doc: "Component context available after a deferred callback.",
-    file: "discord/src/app/component.mbt",
-    line: 36,
   },
   {
     pkg: "gaato/discord/app",
@@ -1111,15 +1057,6 @@ let entries_0 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "ComponentImmediateCtx",
-    kind: "struct",
-    signature: "pub struct ComponentImmediateCtx {\n  // private fields\n}",
-    doc: "Read-only component context for handlers returning their initial callback.",
-    file: "discord/src/app/component.mbt",
-    line: 29,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "ComponentImmediateCtx::app",
     kind: "fn",
     signature: "pub fn ComponentImmediateCtx::app(Self) -> AppCtx",
@@ -1291,15 +1228,6 @@ let entries_0 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "ComponentRoute[A]",
-    kind: "struct",
-    signature: "pub struct ComponentRoute[A] {\n  // private fields\n}",
-    doc: "A component's route identity and the codec shared by producer and handler.",
-    file: "discord/src/app/route.mbt",
-    line: 142,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "ComponentWaiter",
     kind: "type",
     signature: "pub type ComponentWaiter = async (String, @model.Id[@model.UserMarker]?, Int32?) -> @framework.ComponentCtx?",
@@ -1408,30 +1336,12 @@ let entries_0 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "CustomIdCodec[A]",
-    kind: "struct",
-    signature: "pub struct CustomIdCodec[A] {\n  // private fields\n}",
-    doc: "A reversible text encoding for the state carried in a custom id.\nCustom encode/decode functions and `imap` mappings must preserve round trips.",
-    file: "discord/src/app/route.mbt",
-    line: 23,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "CustomIdError",
     kind: "suberror",
     signature: "pub(all) suberror CustomIdError {\n  TooLong(custom_id~ : String, length~ : Int32)\n  SeparatorInSegment(segment~ : String)\n}",
     doc: "A custom id that exceeds Discord's limit or cannot round-trip its segments.",
     file: "discord/src/app/route.mbt",
     line: 4,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "DeferredCtx",
-    kind: "struct",
-    signature: "pub struct DeferredCtx {\n  // private fields\n}",
-    doc: "Command context made available after the initial deferred response.",
-    file: "discord/src/app/ctx.mbt",
-    line: 152,
   },
   {
     pkg: "gaato/discord/app",
@@ -1579,15 +1489,6 @@ let entries_0 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "FailureCtx",
-    kind: "struct",
-    signature: "pub struct FailureCtx {\n  // private fields\n}",
-    doc: "Context handed to the error policy when a handler fails.",
-    file: "discord/src/app/policy.mbt",
-    line: 28,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "FailureCtx::interaction",
     kind: "fn",
     signature: "pub fn FailureCtx::interaction(Self) -> @model.Interaction?",
@@ -1669,15 +1570,6 @@ let entries_0 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "HandlerIntake",
-    kind: "struct",
-    signature: "pub struct HandlerIntake {\n  // private fields\n}",
-    doc: "Whether an executor still starts handlers. An executor that stops\ngracefully closes its intake: from then on no handler starts, and handlers\nwaiting for capacity give up at once; handlers already running are not\naffected. Pass one to `App::spawner` and `App::attach`.",
-    file: "discord/src/app/intake.mbt",
-    line: 6,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "HandlerIntake::HandlerIntake",
     kind: "fn",
     signature: "pub fn HandlerIntake::HandlerIntake() -> Self",
@@ -1702,15 +1594,6 @@ let entries_0 : Array[ApiEntry] = [
     doc: "Whether handlers may still start.",
     file: "discord/src/app/intake.mbt",
     line: 29,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "ImmediateCtx",
-    kind: "struct",
-    signature: "pub struct ImmediateCtx {\n  // private fields\n}",
-    doc: "Read-only command context for handlers that return their initial response.",
-    file: "discord/src/app/ctx.mbt",
-    line: 82,
   },
   {
     pkg: "gaato/discord/app",
@@ -1786,28 +1669,6 @@ let entries_0 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "InitialResponse",
-    kind: "struct",
-    signature: "pub struct InitialResponse {\n  // private fields\n}",
-    doc: "A declarative initial message response returned by an immediate handler.",
-    file: "discord/src/app/response.mbt",
-    line: 3,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "InteractionCtx",
-    kind: "struct",
-    signature: "pub struct InteractionCtx {\n  // private fields\n}",
-    doc: "Read-only context handed to interaction middleware, before any initial\nresponse has been sent.",
-    file: "discord/src/app/middleware.mbt",
-    line: 15,
-  },
-]
-
-///|
-let entries_1 : Array[ApiEntry] = [
-  {
-    pkg: "gaato/discord/app",
     name: "InteractionCtx::guild_id",
     kind: "fn",
     signature: "pub fn InteractionCtx::guild_id(Self) -> @model.Id[@model.GuildMarker]?",
@@ -1868,15 +1729,6 @@ let entries_1 : Array[ApiEntry] = [
     doc: "The invoking user.",
     file: "discord/src/app/middleware.mbt",
     line: 38,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "InteractionEndpoint",
-    kind: "struct",
-    signature: "pub struct InteractionEndpoint {\n  // private fields\n}",
-    doc: "A gateway-free interaction dispatcher backed by a caller-owned task group.",
-    file: "discord/src/app/endpoint.mbt",
-    line: 17,
   },
   {
     pkg: "gaato/discord/app",
@@ -1950,6 +1802,10 @@ let entries_1 : Array[ApiEntry] = [
     file: "discord/src/app/middleware.mbt",
     line: 102,
   },
+]
+
+///|
+let entries_1 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/app",
     name: "InteractionOutcome",
@@ -1970,15 +1826,6 @@ let entries_1 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "MessageUpdate",
-    kind: "struct",
-    signature: "pub struct MessageUpdate {\n  // private fields\n}",
-    doc: "An `UPDATE_MESSAGE` callback: edits the message that hosts the component\n(or, for a modal, the message whose component opened it). Omitted fields\nkeep their current value.",
-    file: "discord/src/app/response.mbt",
-    line: 115,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "MessageUpdate::MessageUpdate",
     kind: "fn",
     signature: "pub fn MessageUpdate::MessageUpdate(content? : String, clear_content? : Bool, embeds? : Array[@model.Embed], components? : Array[@model.Component], allowed_mentions? : @model.AllowedMentions, files? : Array[@http.FileUpload], keep_attachments? : Array[@model.AttachmentRequest], poll? : @model.PollCreateRequest) -> Self",
@@ -1994,15 +1841,6 @@ let entries_1 : Array[ApiEntry] = [
     doc: "Prepare a modal response carrying `state`, optionally overriding\ntext-input defaults by `custom_id` for this response only. Raises\n`ModalShowError::InvalidCustomId` when the state does not encode or the\ncomplete id exceeds 100 characters, and the other variants when an\noverride key is unknown, does not name a text input, or carries a value\nlonger than the input's `max_length` (4000 when unset) in UTF-16 units.",
     file: "discord/src/app/modal.mbt",
     line: 517,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "ModalDeferredCtx",
-    kind: "struct",
-    signature: "pub struct ModalDeferredCtx {\n  // private fields\n}",
-    doc: "Modal-submit context available after a deferred response.",
-    file: "discord/src/app/modal.mbt",
-    line: 689,
   },
   {
     pkg: "gaato/discord/app",
@@ -2186,15 +2024,6 @@ let entries_1 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "ModalField[A]",
-    kind: "struct",
-    signature: "pub struct ModalField[A] {\n  // private fields\n}",
-    doc: "One typed input in a modal form.",
-    file: "discord/src/app/modal.mbt",
-    line: 3,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "ModalFields::map",
     kind: "fn",
     signature: "pub fn[A, B] ModalFields::map(Self[A], (A) -> B) -> Self[B]",
@@ -2264,33 +2093,6 @@ let entries_1 : Array[ApiEntry] = [
     doc: "Concatenate two field sets and pair their decoded values.",
     file: "discord/src/app/modal.mbt",
     line: 396,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "ModalFields[A]",
-    kind: "struct",
-    signature: "pub struct ModalFields[A] {\n  // private fields\n}",
-    doc: "A composable collection of typed modal inputs.",
-    file: "discord/src/app/modal.mbt",
-    line: 11,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "ModalHandle",
-    kind: "struct",
-    signature: "pub struct ModalHandle {\n  // private fields\n}",
-    doc: "A type-erased modal response ready to be returned by a command or component\nhandler.",
-    file: "discord/src/app/modal.mbt",
-    line: 37,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "ModalImmediateCtx",
-    kind: "struct",
-    signature: "pub struct ModalImmediateCtx {\n  // private fields\n}",
-    doc: "Read-only modal-submit context for handlers returning an initial message.",
-    file: "discord/src/app/modal.mbt",
-    line: 682,
   },
   {
     pkg: "gaato/discord/app",
@@ -2420,24 +2222,6 @@ let entries_1 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/app",
-    name: "Modal[S,",
-    kind: "struct",
-    signature: "pub struct Modal[S, A] {\n  // private fields\n}",
-    doc: "A typed modal definition: a route id with typed state, and typed fields.\nThe decoders are retained for the matching `on_modal` registration while\n`show` erases them into a `ModalHandle`.",
-    file: "discord/src/app/modal.mbt",
-    line: 28,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "RegisteredCommand",
-    kind: "struct",
-    signature: "pub struct RegisteredCommand {\n  // private fields\n}",
-    doc: "A type-erased command consumed by an App executor.",
-    file: "discord/src/app/command.mbt",
-    line: 592,
-  },
-  {
-    pkg: "gaato/discord/app",
     name: "RegisteredCommand::name",
     kind: "fn",
     signature: "pub fn RegisteredCommand::name(Self) -> String",
@@ -2453,15 +2237,6 @@ let entries_1 : Array[ApiEntry] = [
     doc: "How an executor reaches Discord's REST API: with a bot token, from which it\nbuilds and owns a client, or through an existing client the caller owns.",
     file: "discord/src/app/endpoint.mbt",
     line: 32,
-  },
-  {
-    pkg: "gaato/discord/app",
-    name: "SlashChild",
-    kind: "struct",
-    signature: "pub struct SlashChild {\n  // private fields\n}",
-    doc: "A type-erased slash subcommand or subcommand group.",
-    file: "discord/src/app/command.mbt",
-    line: 38,
   },
   {
     pkg: "gaato/discord/app",
@@ -2618,15 +2393,6 @@ let entries_1 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/bot",
-    name: "Bot",
-    kind: "struct",
-    signature: "pub struct Bot {\n  // private fields\n}",
-    doc: "A validated gateway bot, built by `BotBuilder::build`. Its configuration\nand registrations are fixed; `run` connects it.",
-    file: "discord/src/bot/builder.mbt",
-    line: 257,
-  },
-  {
-    pkg: "gaato/discord/bot",
     name: "Bot::run",
     kind: "fn",
     signature: "pub async fn Bot::run(Self) -> Unit",
@@ -2642,15 +2408,6 @@ let entries_1 : Array[ApiEntry] = [
     doc: "Current resumable gateway state paired with READY metadata, keyed by shard\nid. A supplied snapshot is available from the start of `run` until its\nshard replaces, drops, or invalidates it, including while `run` still\nresolves the shard layout over REST; an unsaved shard appears after READY.\nEmpty while the bot is not running. Returned values do not alias mutable\nruntime state.",
     file: "discord/src/bot/builder.mbt",
     line: 287,
-  },
-  {
-    pkg: "gaato/discord/bot",
-    name: "BotBuilder",
-    kind: "struct",
-    signature: "pub struct BotBuilder {\n  // private fields\n}",
-    doc: "Collects a gateway bot's configuration and registrations: typed and raw\nevent handlers, event middleware, services, the cache, and observers.\n`build()` validates it into a `Bot` that can run. Like `AppBuilder`,\nregistering more on the builder afterwards does not change a built `Bot`.",
-    file: "discord/src/bot/builder.mbt",
-    line: 26,
   },
   {
     pkg: "gaato/discord/bot",
@@ -2840,15 +2597,6 @@ let entries_1 : Array[ApiEntry] = [
     doc: "Gateway intents that can deliver this event.",
     file: "discord/src/bot/events.mbt",
     line: 16,
-  },
-  {
-    pkg: "gaato/discord/bot",
-    name: "EventType[T]",
-    kind: "struct",
-    signature: "pub struct EventType[T] {\n  // private fields\n}",
-    doc: "A typed projection from the general gateway event enum.",
-    file: "discord/src/bot/events.mbt",
-    line: 3,
   },
   {
     pkg: "gaato/discord/bot",
@@ -3572,15 +3320,6 @@ let entries_1 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/bot",
-    name: "GatewayCtx",
-    kind: "struct",
-    signature: "pub struct GatewayCtx {\n  // private fields\n}",
-    doc: "Gateway-only services passed to event and service handlers after READY.",
-    file: "discord/src/bot/ctx.mbt",
-    line: 4,
-  },
-  {
-    pkg: "gaato/discord/bot",
     name: "GatewayCtx::app",
     kind: "fn",
     signature: "pub fn GatewayCtx::app(Self) -> @app.AppCtx",
@@ -3606,10 +3345,6 @@ let entries_1 : Array[ApiEntry] = [
     file: "discord/src/bot/ctx.mbt",
     line: 59,
   },
-]
-
-///|
-let entries_2 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/bot",
     name: "GatewayCtx::expect_event",
@@ -3819,15 +3554,6 @@ let entries_2 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/bot",
-    name: "PendingEvent[T]",
-    kind: "struct",
-    signature: "pub struct PendingEvent[T] {\n  // private fields\n}",
-    doc: "One expected gateway event, from `GatewayCtx::expect_event`. It is\nregistered when created, separately from waiting, so a caller can install\nit before sending the command that makes Discord dispatch the event.",
-    file: "discord/src/bot/collector.mbt",
-    line: 28,
-  },
-  {
-    pkg: "gaato/discord/bot",
     name: "ShardConfig",
     kind: "enum",
     signature: "pub(all) enum ShardConfig {\n  Auto\n  Single(id~ : Int32, count~ : Int32)\n  Fixed(count~ : Int32)\n  Range(ids~ : Array[Int32], count~ : Int32)\n}",
@@ -3837,30 +3563,12 @@ let entries_2 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/cache",
-    name: "CacheLimit",
-    kind: "struct",
-    signature: "pub struct CacheLimit {\n  // private fields\n}",
-    doc: "Bounds one cached resource by entry count, lifetime, or both.\n\nNegative limits clamp to zero. A `max_entries` of zero retains nothing,\nwhile a `ttl_ms` of zero makes entries expire immediately. TTL deadlines\nare fixed when an entry is written and are never extended by reads; expiry\nis enforced lazily, without background timers: every read and event first\nreleases whatever has expired, with what it owns or holds.",
-    file: "discord/src/cache/cache.mbt",
-    line: 77,
-  },
-  {
-    pkg: "gaato/discord/cache",
     name: "CacheLimit::CacheLimit",
     kind: "fn",
     signature: "pub fn CacheLimit::CacheLimit(max_entries? : Int32, ttl_ms? : Int64) -> Self",
     doc: "Create an optional entry-count and TTL limit for one resource.",
     file: "discord/src/cache/cache.mbt",
     line: 84,
-  },
-  {
-    pkg: "gaato/discord/cache",
-    name: "CacheLimits",
-    kind: "struct",
-    signature: "pub struct CacheLimits {\n  // private fields\n}",
-    doc: "Per-resource bounds for an in-memory cache.\n\nGuild, channel, DM-channel, user, and recent-user limits are global. Role,\nmember, voice-state, and presence limits apply independently per guild;\nmessage limits apply independently per channel. Everything keyed by a\nguild or channel leaves with it: when a cached guild or channel is\ndeleted, evicted by its limit, or expires, its roles, members, voice\nstates, presences, channels, threads, and messages go too, and per-guild\nand per-channel maps are dropped once empty. State for a guild or channel\nthe cache does not hold (its retention is off, or the event arrived after\nit left) still obeys its per-guild or per-channel limit and goes when the\nguild or channel is deleted.\n\nUnder the defaults every structure is bounded:\n- guilds and unavailable-guild flags by the guilds the bot is in (a new\n  session's `READY` also drops the guilds it no longer lists);\n- a guild's channels, roles, members, voice states, and presences by what\n  Discord holds per guild, times those guilds (a fresh `GUILD_CREATE`\n  drops the channels and threads it no longer lists);\n- threads by the active threads of those guilds: a thread leaves when it\n  is deleted, archived, replaced by a thread list sync, or (private) when\n  the bot is removed from it;\n- channels without a guild (DMs and group DMs) by `dm_channels`, 128,\n  evicting the least recently written with its messages;\n- messages by `messages`, 100 per channel, times the channels above;\n- users by the entries that hold them (members, the authors of cached\n  messages, and the current user), plus `recent_users`, the 128 most\n  recently seen users nothing holds.\n\nPassing `CacheLimit()` for `dm_channels`, `recent_users`, or `messages`\nlifts that bound. TTLs use fixed, non-sliding deadlines set at write time\n(re-storing an entry sets a new one) and are enforced lazily without\nbackground timers.",
-    file: "discord/src/cache/cache.mbt",
-    line: 128,
   },
   {
     pkg: "gaato/discord/cache",
@@ -3882,15 +3590,6 @@ let entries_2 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/cache",
-    name: "CacheResources",
-    kind: "struct",
-    signature: "pub struct CacheResources {\n  // private fields\n}",
-    doc: "Selects which gateway resources an in-memory cache retains.\n\nGuilds, channels, roles, members, users, and voice states are enabled by\ndefault. Presences and messages are opt-in because they are high-churn and\ncan dominate memory use on larger bots.",
-    file: "discord/src/cache/cache.mbt",
-    line: 7,
-  },
-  {
-    pkg: "gaato/discord/cache",
     name: "CacheResources::CacheResources",
     kind: "fn",
     signature: "pub fn CacheResources::CacheResources(guilds? : Bool, channels? : Bool, roles? : Bool, members? : Bool, users? : Bool, voice_states? : Bool, presences? : Bool, messages? : Bool) -> Self",
@@ -3907,6 +3606,10 @@ let entries_2 : Array[ApiEntry] = [
     file: "discord/src/cache/cache.mbt",
     line: 45,
   },
+]
+
+///|
+let entries_2 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/cache",
     name: "CacheResources::default",
@@ -3924,15 +3627,6 @@ let entries_2 : Array[ApiEntry] = [
     doc: "Retain nothing; enable resources from this baseline for a minimal\ncache.",
     file: "discord/src/cache/cache.mbt",
     line: 52,
-  },
-  {
-    pkg: "gaato/discord/cache",
-    name: "InMemoryCache",
-    kind: "struct",
-    signature: "pub struct InMemoryCache {\n  // private fields\n}",
-    doc: "A gateway-driven, resource-selective in-memory cache.\n\n`update` is the only mutation entry point. Entity getters return the model\nvalue retained by the cache; callers should treat it as immutable. List\ngetters always allocate a new outer array so callers cannot mutate the\ncache's collections. Archived threads are not served: Discord stops\nsending their events, so the cache drops them when they are archived;\nfetch them over REST.",
-    file: "discord/src/cache/cache.mbt",
-    line: 616,
   },
   {
     pkg: "gaato/discord/cache",
@@ -4152,15 +3846,6 @@ let entries_2 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/cooldown",
-    name: "InMemoryCooldownStore",
-    kind: "struct",
-    signature: "pub struct InMemoryCooldownStore {\n  // private fields\n}",
-    doc: "In-process fixed windows. Expired keys are swept each time the map has\ndoubled since the last sweep, so memory follows the live windows however\nlong or short they are, and at least once a minute, so a burst's expired\nkeys do not stay once traffic returns to a few keys.",
-    file: "discord/src/cooldown/cooldown.mbt",
-    line: 26,
-  },
-  {
-    pkg: "gaato/discord/cooldown",
     name: "InMemoryCooldownStore::InMemoryCooldownStore",
     kind: "fn",
     signature: "pub fn InMemoryCooldownStore::InMemoryCooldownStore(now? : () -> Int64) -> Self",
@@ -4176,15 +3861,6 @@ let entries_2 : Array[ApiEntry] = [
     doc: "",
     file: "discord/src/cooldown/cooldown.mbt",
     line: 1,
-  },
-  {
-    pkg: "gaato/discord/coordinator",
-    name: "Coordinator",
-    kind: "struct",
-    signature: "pub struct Coordinator {\n  // private fields\n}",
-    doc: "A lightweight TCP coordinator shared by multiple bot processes.",
-    file: "discord/src/coordinator/server.mbt",
-    line: 3,
   },
   {
     pkg: "gaato/discord/coordinator",
@@ -4224,15 +3900,6 @@ let entries_2 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/coordinator",
-    name: "RemoteCooldownStore",
-    kind: "struct",
-    signature: "pub struct RemoteCooldownStore {\n  // private fields\n}",
-    doc: "Cross-process cooldown windows using the coordinator's clock.\n\nAn unreachable coordinator yields `Unavailable`, and the App applies its\n`cooldown_outage` policy and warns once per outage. RemoteRateLimiter, by\ncontrast, fails closed because avoiding Discord's 429 bans is a\ncorrectness concern. Cancellation always propagates.",
-    file: "discord/src/coordinator/remote.mbt",
-    line: 425,
-  },
-  {
-    pkg: "gaato/discord/coordinator",
     name: "RemoteCooldownStore::close",
     kind: "fn",
     signature: "pub fn RemoteCooldownStore::close(Self) -> Unit",
@@ -4269,15 +3936,6 @@ let entries_2 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/coordinator",
-    name: "RemoteIdentifyQueue",
-    kind: "struct",
-    signature: "pub struct RemoteIdentifyQueue {\n  // private fields\n}",
-    doc: "Cross-process implementation of `IdentifyQueue`.",
-    file: "discord/src/coordinator/remote.mbt",
-    line: 275,
-  },
-  {
-    pkg: "gaato/discord/coordinator",
     name: "RemoteIdentifyQueue::close",
     kind: "fn",
     signature: "pub fn RemoteIdentifyQueue::close(Self) -> Unit",
@@ -4311,15 +3969,6 @@ let entries_2 : Array[ApiEntry] = [
     doc: "",
     file: "discord/src/coordinator/line.mbt",
     line: 1,
-  },
-  {
-    pkg: "gaato/discord/coordinator",
-    name: "RemoteRateLimiter",
-    kind: "struct",
-    signature: "pub struct RemoteRateLimiter {\n  // private fields\n}",
-    doc: "Cross-process implementation of `RateLimiter`.",
-    file: "discord/src/coordinator/remote.mbt",
-    line: 315,
   },
   {
     pkg: "gaato/discord/coordinator",
@@ -4365,15 +4014,6 @@ let entries_2 : Array[ApiEntry] = [
     doc: "",
     file: "discord/src/coordinator/line.mbt",
     line: 1,
-  },
-  {
-    pkg: "gaato/discord/endpoint_http",
-    name: "InteractionsServer",
-    kind: "struct",
-    signature: "pub struct InteractionsServer {\n  // private fields\n}",
-    doc: "An HTTP server dispatching Discord interactions on native or moonrun Wasm.",
-    file: "discord/src/endpoint_http/endpoint_http.mbt",
-    line: 17,
   },
   {
     pkg: "gaato/discord/endpoint_http",
@@ -4863,15 +4503,6 @@ let entries_2 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/framework",
-    name: "Framework",
-    kind: "struct",
-    signature: "pub struct Framework {\n  // private fields\n}",
-    doc: "Routes incoming interactions to declared command / component / modal\nhandlers, and can register the declared commands with Discord.\n\nRegistration methods return `self` for chaining. Feed every\n`InteractionCreate` gateway event to `process`.",
-    file: "discord/src/framework/framework.mbt",
-    line: 59,
-  },
-  {
-    pkg: "gaato/discord/framework",
     name: "Framework::Framework",
     kind: "fn",
     signature: "pub fn Framework::Framework(@http.Client, @model.Id[@model.ApplicationMarker], clock? : &@rt.Clock) -> Self",
@@ -5268,15 +4899,6 @@ let entries_2 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/framework",
-    name: "ResponseCapture",
-    kind: "struct",
-    signature: "pub struct ResponseCapture {\n  // private fields\n}",
-    doc: "The receiving side of a capture gate.",
-    file: "discord/src/framework/gate.mbt",
-    line: 69,
-  },
-  {
-    pkg: "gaato/discord/framework",
     name: "ResponseCapture::get",
     kind: "fn",
     signature: "pub async fn ResponseCapture::get(Self) -> CapturedResponse",
@@ -5292,15 +4914,6 @@ let entries_2 : Array[ApiEntry] = [
     doc: "Remove the captured callback without waiting, if one is available.",
     file: "discord/src/framework/gate.mbt",
     line: 382,
-  },
-  {
-    pkg: "gaato/discord/framework",
-    name: "ResponseGate",
-    kind: "struct",
-    signature: "pub struct ResponseGate {\n  // private fields\n}",
-    doc: "A single-use interaction callback gate.",
-    file: "discord/src/framework/gate.mbt",
-    line: 45,
   },
   {
     pkg: "gaato/discord/framework",
@@ -5410,10 +5023,6 @@ let entries_2 : Array[ApiEntry] = [
     file: "discord/src/framework/gate.mbt",
     line: 4,
   },
-]
-
-///|
-let entries_3 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/framework",
     name: "ResponseState",
@@ -5485,15 +5094,6 @@ let entries_3 : Array[ApiEntry] = [
     doc: "Plan one scope and apply the plan: fetch raw commands with localizations,\nand overwrite only when something changed. Failures propagate without\nreturning a successful report.",
     file: "discord/src/framework/sync.mbt",
     line: 358,
-  },
-  {
-    pkg: "gaato/discord/gateway",
-    name: "CommandLimiter",
-    kind: "struct",
-    signature: "pub struct CommandLimiter {\n  // private fields\n}",
-    doc: "Sliding-window log limiter for gateway commands: Discord allows 120 sends\nper 60 seconds per connection; a few slots are reserved for heartbeats\n(which bypass this limiter), so user commands default to 115.",
-    file: "discord/src/gateway/command_limit.mbt",
-    line: 5,
   },
   {
     pkg: "gaato/discord/gateway",
@@ -5620,15 +5220,6 @@ let entries_3 : Array[ApiEntry] = [
     doc: "",
     file: "discord/src/gateway/command_limit.mbt",
     line: 1,
-  },
-  {
-    pkg: "gaato/discord/gateway",
-    name: "Shard",
-    kind: "struct",
-    signature: "pub struct Shard {\n  // private fields\n}",
-    doc: "A single gateway connection with automatic heartbeat, resume, and\nreconnect. Pull events with `next`; the shard's tasks live in the task\ngroup passed to `start`, so cancelling the group tears the shard down.",
-    file: "discord/src/gateway/shard.mbt",
-    line: 16,
   },
   {
     pkg: "gaato/discord/gateway",
@@ -5803,15 +5394,6 @@ let entries_3 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "ApplicationEmojiRef",
-    kind: "struct",
-    signature: "pub struct ApplicationEmojiRef {\n  // private fields\n}",
-    doc: "An application emoji id and its application id bound to the REST client.",
-    file: "discord/src/http/handles_application.mbt",
-    line: 20,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "ApplicationEmojiRef::delete",
     kind: "fn",
     signature: "pub async fn ApplicationEmojiRef::delete(Self) -> Unit raise DiscordHttpError",
@@ -5828,6 +5410,10 @@ let entries_3 : Array[ApiEntry] = [
     file: "discord/src/http/handles_application.mbt",
     line: 512,
   },
+]
+
+///|
+let entries_3 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/http",
     name: "ApplicationEmojiRef::fetch",
@@ -5836,15 +5422,6 @@ let entries_3 : Array[ApiEntry] = [
     doc: "Fetch this application emoji.",
     file: "discord/src/http/handles_application.mbt",
     line: 504,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "ApplicationIdentityRef",
-    kind: "struct",
-    signature: "pub struct ApplicationIdentityRef {\n  // private fields\n}",
-    doc: "One external application identity bound to the REST client.",
-    file: "discord/src/http/handles_application.mbt",
-    line: 10,
   },
   {
     pkg: "gaato/discord/http",
@@ -5872,15 +5449,6 @@ let entries_3 : Array[ApiEntry] = [
     doc: "Update this identity's profile. Supplying `data` replaces it in full.",
     file: "discord/src/http/handles_application.mbt",
     line: 255,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "ApplicationRef",
-    kind: "struct",
-    signature: "pub struct ApplicationRef {\n  // private fields\n}",
-    doc: "An application id bound to the REST client that operates on it.",
-    file: "discord/src/http/handles_application.mbt",
-    line: 3,
   },
   {
     pkg: "gaato/discord/http",
@@ -6091,15 +5659,6 @@ let entries_3 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "AutoModerationRuleRef",
-    kind: "struct",
-    signature: "pub struct AutoModerationRuleRef {\n  // private fields\n}",
-    doc: "An auto-moderation rule id and its guild id bound to the REST client.",
-    file: "discord/src/http/handles_guild_assets.mbt",
-    line: 35,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "AutoModerationRuleRef::delete",
     kind: "fn",
     signature: "pub async fn AutoModerationRuleRef::delete(Self, reason? : String) -> Unit raise DiscordHttpError",
@@ -6124,15 +5683,6 @@ let entries_3 : Array[ApiEntry] = [
     doc: "Fetch this auto-moderation rule.",
     file: "discord/src/http/handles_guild_assets.mbt",
     line: 565,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "ChannelRef",
-    kind: "struct",
-    signature: "pub struct ChannelRef {\n  // private fields\n}",
-    doc: "A channel id bound to the REST client that operates on it.",
-    file: "discord/src/http/handles.mbt",
-    line: 3,
   },
   {
     pkg: "gaato/discord/http",
@@ -6484,15 +6034,6 @@ let entries_3 : Array[ApiEntry] = [
     doc: "Run an asynchronous operation while keeping this channel's typing\nindicator active.\n\nA typing request is sent immediately, then refreshed every 8 seconds while\n`body` runs because Discord's indicator expires after 10 seconds. Failure\nof the initial request is raised and prevents `body` from running. Failure\nof a later keepalive request only stops further refreshes. When `body`\nreturns or raises, the keepalive task is cancelled and its result or error\nis propagated unchanged.\n\n```mbt\nlet answer = channel.with_typing(() => call_llm(prompt))\nchannel.send(content=answer)\n```",
     file: "discord/src/http/handles_channel.mbt",
     line: 88,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "Client",
-    kind: "struct",
-    signature: "pub struct Client {\n  // private fields\n}",
-    doc: "Discord REST client: token + HTTP transport + rate limiter.",
-    file: "discord/src/http/client.mbt",
-    line: 3,
   },
   {
     pkg: "gaato/discord/http",
@@ -7214,10 +6755,6 @@ let entries_3 : Array[ApiEntry] = [
     file: "discord/src/http/api_webhook.mbt",
     line: 305,
   },
-]
-
-///|
-let entries_4 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/http",
     name: "Client::emoji_ref",
@@ -7677,6 +7214,10 @@ let entries_4 : Array[ApiEntry] = [
     file: "discord/src/http/api_guild.mbt",
     line: 301,
   },
+]
+
+///|
+let entries_4 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/http",
     name: "Client::get_guild_member_permissions",
@@ -8912,15 +8453,6 @@ let entries_4 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "EmojiRef",
-    kind: "struct",
-    signature: "pub struct EmojiRef {\n  // private fields\n}",
-    doc: "An emoji id and its guild id bound to the REST client that operates on it.",
-    file: "discord/src/http/handles_guild_assets.mbt",
-    line: 3,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "EmojiRef::delete",
     kind: "fn",
     signature: "pub async fn EmojiRef::delete(Self, reason? : String) -> Unit raise DiscordHttpError",
@@ -8945,15 +8477,6 @@ let entries_4 : Array[ApiEntry] = [
     doc: "Fetch this custom guild emoji.",
     file: "discord/src/http/handles_guild_assets.mbt",
     line: 347,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "EntitlementRef",
-    kind: "struct",
-    signature: "pub struct EntitlementRef {\n  // private fields\n}",
-    doc: "An entitlement id and its application id bound to the REST client.",
-    file: "discord/src/http/handles_application.mbt",
-    line: 45,
   },
   {
     pkg: "gaato/discord/http",
@@ -8984,15 +8507,6 @@ let entries_4 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "FileUpload",
-    kind: "struct",
-    signature: "pub struct FileUpload {\n  // private fields\n}",
-    doc: "One file to upload in a `multipart/form-data` request, next to the\n`payload_json` part. Construct with `FileUpload(...)`.",
-    file: "discord/src/http/multipart.mbt",
-    line: 4,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "FileUpload::FileUpload",
     kind: "fn",
     signature: "pub fn FileUpload::FileUpload(String, Bytes, content_type? : String, description? : String, title? : String, duration_secs? : Double, waveform? : String, is_spoiler? : Bool) -> Self",
@@ -9018,10 +8532,6 @@ let entries_4 : Array[ApiEntry] = [
     file: "discord/src/http/multipart.mbt",
     line: 29,
   },
-]
-
-///|
-let entries_5 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/http",
     name: "FileUpload::filename",
@@ -9030,15 +8540,6 @@ let entries_5 : Array[ApiEntry] = [
     doc: "The supplied filename, before multipart encoding.",
     file: "discord/src/http/multipart.mbt",
     line: 17,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "GlobalCommandRef",
-    kind: "struct",
-    signature: "pub struct GlobalCommandRef {\n  // private fields\n}",
-    doc: "A global command id and its application id bound to the REST client.",
-    file: "discord/src/http/handles_application.mbt",
-    line: 28,
   },
   {
     pkg: "gaato/discord/http",
@@ -9069,30 +8570,12 @@ let entries_5 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "GuildChannelPosition",
-    kind: "struct",
-    signature: "pub struct GuildChannelPosition {\n  // private fields\n}",
-    doc: "One entry of a Modify Guild Channel Positions request. Fields left unset\nare omitted so Discord keeps their current value; `clear_parent_id=true`\nsends a JSON null that moves the channel out of its category.",
-    file: "discord/src/http/api_guild.mbt",
-    line: 245,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "GuildChannelPosition::GuildChannelPosition",
     kind: "fn",
     signature: "pub fn GuildChannelPosition::GuildChannelPosition(@model.Id[@model.ChannelMarker], position? : Int32, lock_permissions? : Bool, parent_id? : @model.Id[@model.ChannelMarker], clear_parent_id? : Bool) -> Self raise DiscordHttpError",
     doc: "Construct one channel-position entry.",
     file: "discord/src/http/api_guild.mbt",
     line: 254,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "GuildCommandRef",
-    kind: "struct",
-    signature: "pub struct GuildCommandRef {\n  // private fields\n}",
-    doc: "A guild command id and its application/guild ids bound to the REST client.",
-    file: "discord/src/http/handles_application.mbt",
-    line: 36,
   },
   {
     pkg: "gaato/discord/http",
@@ -9138,15 +8621,6 @@ let entries_5 : Array[ApiEntry] = [
     doc: "Fetch permission overrides for this guild command.",
     file: "discord/src/http/handles_application.mbt",
     line: 644,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "GuildRef",
-    kind: "struct",
-    signature: "pub struct GuildRef {\n  // private fields\n}",
-    doc: "A guild id bound to the REST client that operates on it.",
-    file: "discord/src/http/handles_guild.mbt",
-    line: 3,
   },
   {
     pkg: "gaato/discord/http",
@@ -9544,6 +9018,10 @@ let entries_5 : Array[ApiEntry] = [
     file: "discord/src/http/handles_guild_assets.mbt",
     line: 246,
   },
+]
+
+///|
+let entries_5 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/http",
     name: "GuildRef::search_members",
@@ -9708,15 +9186,6 @@ let entries_5 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "InviteRef",
-    kind: "struct",
-    signature: "pub struct InviteRef {\n  // private fields\n}",
-    doc: "An invite code bound to the REST client that operates on it.",
-    file: "discord/src/http/handles_invite.mbt",
-    line: 3,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "InviteRef::add_target_user",
     kind: "fn",
     signature: "pub async fn InviteRef::add_target_user(Self, @model.Id[@model.UserMarker]) -> Unit raise DiscordHttpError",
@@ -9786,15 +9255,6 @@ let entries_5 : Array[ApiEntry] = [
     doc: "Replace this invite's target users from a CSV file.",
     file: "discord/src/http/handles_invite.mbt",
     line: 35,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "MemberRef",
-    kind: "struct",
-    signature: "pub struct MemberRef {\n  // private fields\n}",
-    doc: "A guild member identity bound to the REST client that operates on it.",
-    file: "discord/src/http/handles.mbt",
-    line: 19,
   },
   {
     pkg: "gaato/discord/http",
@@ -9894,15 +9354,6 @@ let entries_5 : Array[ApiEntry] = [
     doc: "Fetch this user's voice state in the guild.",
     file: "discord/src/http/handles_member_user.mbt",
     line: 141,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "MessageRef",
-    kind: "struct",
-    signature: "pub struct MessageRef {\n  // private fields\n}",
-    doc: "A message id and its channel id bound to the REST client that operates on\nit.",
-    file: "discord/src/http/handles.mbt",
-    line: 11,
   },
   {
     pkg: "gaato/discord/http",
@@ -10086,24 +9537,6 @@ let entries_5 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "Paginator[T]",
-    kind: "struct",
-    signature: "pub struct Paginator[T] {\n  // private fields\n}",
-    doc: "A stateful, asynchronously fetched sequence of REST result pages: the\na wrapper around the `gaato/mttp_core/client` paginator that preserves\n`DiscordHttpError` as the raised error type.\n\nCall `next_page`, `each`, or `collect` sequentially; all three consume the\nsame cursor state. Empty and short REST pages both mark the sequence as\nfinished, and the items a `collect` did not use come back first from the\nnext call.",
-    file: "discord/src/http/paginator.mbt",
-    line: 10,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "RoleRef",
-    kind: "struct",
-    signature: "pub struct RoleRef {\n  // private fields\n}",
-    doc: "A role id and its guild id bound to the REST client that operates on it.",
-    file: "discord/src/http/handles_guild.mbt",
-    line: 10,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "RoleRef::delete",
     kind: "fn",
     signature: "pub async fn RoleRef::delete(Self, reason? : String) -> Unit raise DiscordHttpError",
@@ -10212,15 +9645,6 @@ let entries_5 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "ScheduledEventRef",
-    kind: "struct",
-    signature: "pub struct ScheduledEventRef {\n  // private fields\n}",
-    doc: "A scheduled event id and its guild id bound to the REST client.",
-    file: "discord/src/http/handles_guild_assets.mbt",
-    line: 27,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "ScheduledEventRef::delete",
     kind: "fn",
     signature: "pub async fn ScheduledEventRef::delete(Self, reason? : String) -> Unit raise DiscordHttpError",
@@ -10257,15 +9681,6 @@ let entries_5 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "SkuRef",
-    kind: "struct",
-    signature: "pub struct SkuRef {\n  // private fields\n}",
-    doc: "A SKU id bound to the REST client that operates on it.",
-    file: "discord/src/http/handles_application.mbt",
-    line: 53,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "SkuRef::subscription",
     kind: "fn",
     signature: "pub async fn SkuRef::subscription(Self, @model.Id[@model.SubscriptionMarker]) -> @model.Subscription raise DiscordHttpError",
@@ -10281,15 +9696,6 @@ let entries_5 : Array[ApiEntry] = [
     doc: "List subscriptions for this SKU. No SubscriptionRef is provided because\nsubscriptions expose only a single fetch operation.",
     file: "discord/src/http/handles_application.mbt",
     line: 697,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "SoundboardSoundRef",
-    kind: "struct",
-    signature: "pub struct SoundboardSoundRef {\n  // private fields\n}",
-    doc: "A sound id and its guild id bound to the REST client that operates on it.",
-    file: "discord/src/http/handles_guild_assets.mbt",
-    line: 19,
   },
   {
     pkg: "gaato/discord/http",
@@ -10320,15 +9726,6 @@ let entries_5 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "StickerRef",
-    kind: "struct",
-    signature: "pub struct StickerRef {\n  // private fields\n}",
-    doc: "A sticker id and its guild id bound to the REST client that operates on it.",
-    file: "discord/src/http/handles_guild_assets.mbt",
-    line: 11,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "StickerRef::delete",
     kind: "fn",
     signature: "pub async fn StickerRef::delete(Self, reason? : String) -> Unit raise DiscordHttpError",
@@ -10353,15 +9750,6 @@ let entries_5 : Array[ApiEntry] = [
     doc: "Fetch this custom guild sticker.",
     file: "discord/src/http/handles_guild_assets.mbt",
     line: 385,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "TemplateRef",
-    kind: "struct",
-    signature: "pub struct TemplateRef {\n  // private fields\n}",
-    doc: "A template code and its guild id bound to the REST client.",
-    file: "discord/src/http/handles_guild_assets.mbt",
-    line: 43,
   },
   {
     pkg: "gaato/discord/http",
@@ -10410,15 +9798,6 @@ let entries_5 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/http",
-    name: "UserRef",
-    kind: "struct",
-    signature: "pub struct UserRef {\n  // private fields\n}",
-    doc: "A user id bound to the REST client that operates on it.",
-    file: "discord/src/http/handles.mbt",
-    line: 27,
-  },
-  {
-    pkg: "gaato/discord/http",
     name: "UserRef::application_identities",
     kind: "fn",
     signature: "pub async fn UserRef::application_identities(Self, application_id~ : @model.Id[@model.ApplicationMarker]) -> Array[@model.ApplicationIdentity] raise DiscordHttpError",
@@ -10457,19 +9836,10 @@ let entries_5 : Array[ApiEntry] = [
     pkg: "gaato/discord/http",
     name: "VERSION",
     kind: "const",
-    signature: "pub const VERSION : String = \"0.19.2\"",
+    signature: "pub const VERSION : String = \"0.20.0\"",
     doc: "Library version, sent in the User-Agent header.",
     file: "discord/src/http/client.mbt",
     line: 34,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "WebhookMessageRef",
-    kind: "struct",
-    signature: "pub struct WebhookMessageRef {\n  // private fields\n}",
-    doc: "A webhook message id bound to its webhook URL token and REST client.",
-    file: "discord/src/http/handles_webhook.mbt",
-    line: 20,
   },
   {
     pkg: "gaato/discord/http",
@@ -10497,15 +9867,6 @@ let entries_5 : Array[ApiEntry] = [
     doc: "Fetch this webhook message using the webhook's URL token.",
     file: "discord/src/http/handles_webhook.mbt",
     line: 216,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "WebhookRef",
-    kind: "struct",
-    signature: "pub struct WebhookRef {\n  // private fields\n}",
-    doc: "A webhook id bound to the REST client for bot-authenticated management.\nExecuting the webhook requires a token; use `WebhookRef::with_token`.",
-    file: "discord/src/http/handles_webhook.mbt",
-    line: 4,
   },
   {
     pkg: "gaato/discord/http",
@@ -10542,15 +9903,6 @@ let entries_5 : Array[ApiEntry] = [
     doc: "Bind a URL token to this webhook for token-authenticated operations.",
     file: "discord/src/http/handles_webhook.mbt",
     line: 48,
-  },
-  {
-    pkg: "gaato/discord/http",
-    name: "WebhookTokenRef",
-    kind: "struct",
-    signature: "pub struct WebhookTokenRef {\n  // private fields\n}",
-    doc: "A webhook id and URL token bound to the REST client. These operations use\ntoken authentication without the bot token and do not support audit reasons.",
-    file: "discord/src/http/handles_webhook.mbt",
-    line: 12,
   },
   {
     pkg: "gaato/discord/http",
@@ -10668,15 +10020,6 @@ let entries_5 : Array[ApiEntry] = [
     doc: "Make an argument optional in the registration payload and use a default\nvalue when it is absent from a submitted command.",
     file: "discord/src/interaction/args.mbt",
     line: 394,
-  },
-  {
-    pkg: "gaato/discord/interaction",
-    name: "Arg[A]",
-    kind: "struct",
-    signature: "pub struct Arg[A] {\n  // private fields\n}",
-    doc: "One typed command option, combining its registration definition and reader.",
-    file: "discord/src/interaction/args.mbt",
-    line: 10,
   },
   {
     pkg: "gaato/discord/interaction",
@@ -10822,10 +10165,6 @@ let entries_5 : Array[ApiEntry] = [
     file: "discord/src/interaction/args.mbt",
     line: 503,
   },
-]
-
-///|
-let entries_6 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/interaction",
     name: "ArgsDecodeError",
@@ -10837,30 +10176,12 @@ let entries_6 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/interaction",
-    name: "Args[A]",
-    kind: "struct",
-    signature: "pub struct Args[A] {\n  // private fields\n}",
-    doc: "A typed collection of command options used for registration and decoding.",
-    file: "discord/src/interaction/args.mbt",
-    line: 18,
-  },
-  {
-    pkg: "gaato/discord/interaction",
     name: "CommandModel",
     kind: "trait",
     signature: "pub(open) trait CommandModel {\n  fn from_options(CommandOptions) -> Self raise\n}",
     doc: "A typed view of one command invocation, decoded from its submitted\noptions.\n\nImplement this by hand per command (MoonBit has no derive macro for it):\n\n```mbt\nstruct Echo {\n  text : String\n  times : Int64?\n}\n\nimpl @interaction.CommandModel for Echo with fn from_options(options) {\n  { text: options.string(\"text\"), times: options.int_opt(\"times\"), }\n}\n```\n\nCommands with subcommands are naturally modeled as an enum whose\n`from_options` matches on `options.path()`.",
     file: "discord/src/interaction/command_model.mbt",
     line: 20,
-  },
-  {
-    pkg: "gaato/discord/interaction",
-    name: "CommandOptions",
-    kind: "struct",
-    signature: "pub struct CommandOptions {\n  // private fields\n}",
-    doc: "Typed reader over the options submitted with an application command.\n\nSubcommand and subcommand-group levels are flattened away on\nconstruction: `path()` reports the traversed names and the value\naccessors see only the leaf options. Required accessors raise\n`OptionError`; `_opt` variants return `None` when the option is absent\nbut still raise if a present option has an unexpected shape.",
-    file: "discord/src/interaction/options.mbt",
-    line: 18,
   },
   {
     pkg: "gaato/discord/interaction",
@@ -11170,21 +10491,12 @@ let entries_6 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/interaction",
-    name: "SuggestHandler",
-    kind: "struct",
-    signature: "pub struct SuggestHandler {\n  // private fields\n}",
-    doc: "A type-erased autocomplete handler retained by `Args`.",
-    file: "discord/src/interaction/suggest.mbt",
-    line: 26,
-  },
-  {
-    pkg: "gaato/discord/interaction",
     name: "SuggestHandler::name",
     kind: "fn",
     signature: "pub fn SuggestHandler::name(Self) -> String",
     doc: "The option name served by this handler.",
     file: "discord/src/interaction/suggest.mbt",
-    line: 35,
+    line: 33,
   },
   {
     pkg: "gaato/discord/interaction",
@@ -11193,16 +10505,7 @@ let entries_6 : Array[ApiEntry] = [
     signature: "pub async fn SuggestHandler::suggest(Self, SuggestCtx, SuggestInput) -> Array[@model.CommandOptionChoice]",
     doc: "Produce choices from a focused raw input.",
     file: "discord/src/interaction/suggest.mbt",
-    line: 41,
-  },
-  {
-    pkg: "gaato/discord/interaction",
-    name: "SuggestInput",
-    kind: "struct",
-    signature: "pub struct SuggestInput {\n  // private fields\n}",
-    doc: "The raw focused option passed to a type-erased suggestion handler.",
-    file: "discord/src/interaction/suggest.mbt",
-    line: 13,
+    line: 39,
   },
   {
     pkg: "gaato/discord/interaction",
@@ -11519,6 +10822,10 @@ let entries_6 : Array[ApiEntry] = [
     file: "discord/src/interaction/builders.mbt",
     line: 303,
   },
+]
+
+///|
+let entries_6 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/interaction",
     name: "string_option",
@@ -12022,15 +11329,6 @@ let entries_6 : Array[ApiEntry] = [
     doc: "",
     file: "discord/src/model/activity_instance.mbt",
     line: 1,
-  },
-  {
-    pkg: "gaato/discord/model",
-    name: "AllowedMentions",
-    kind: "struct",
-    signature: "pub struct AllowedMentions {\n  // private fields\n}",
-    doc: "Controls which mentions Discord resolves and notifies for an outgoing\nmessage.\n\nUse `AllowedMentions(...)` so parse categories and explicit ID lists cannot\nconflict. The stored arrays are copied during construction to preserve that\ninvariant if callers later mutate their input arrays.",
-    file: "discord/src/model/allowed_mentions.mbt",
-    line: 39,
   },
   {
     pkg: "gaato/discord/model",
@@ -12626,10 +11924,6 @@ let entries_6 : Array[ApiEntry] = [
     file: "discord/src/model/application_identity.mbt",
     line: 121,
   },
-]
-
-///|
-let entries_7 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "ApplicationIdentityProfileData::to_json",
@@ -13332,6 +12626,10 @@ let entries_7 : Array[ApiEntry] = [
     file: "discord/src/model/activity_instance.mbt",
     line: 1,
   },
+]
+
+///|
+let entries_7 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "AvailableGuildCreateEvent",
@@ -13366,7 +12664,7 @@ let entries_7 : Array[ApiEntry] = [
     signature: "pub(all) enum BaseTheme {\n  Unset\n  Dark\n  Light\n  Darker\n  Midnight\n  Unknown(Int32)\n}",
     doc: "The base client theme a `SharedClientTheme` gradient is mixed against.",
     file: "discord/src/model/message.mbt",
-    line: 119,
+    line: 122,
   },
   {
     pkg: "gaato/discord/model",
@@ -13375,7 +12673,7 @@ let entries_7 : Array[ApiEntry] = [
     signature: "pub fn BaseTheme::from_int(Int32) -> Self",
     doc: "The `BaseTheme` for its Discord integer value; unknown values become `Unknown(n)`.",
     file: "discord/src/model/message.mbt",
-    line: 159,
+    line: 162,
   },
   {
     pkg: "gaato/discord/model",
@@ -13384,7 +12682,7 @@ let entries_7 : Array[ApiEntry] = [
     signature: "pub fn BaseTheme::to_int(Self) -> Int32",
     doc: "The Discord integer value of this `BaseTheme`.",
     file: "discord/src/model/message.mbt",
-    line: 130,
+    line: 133,
   },
   {
     pkg: "gaato/discord/model",
@@ -13798,7 +13096,7 @@ let entries_7 : Array[ApiEntry] = [
     signature: "pub(all) struct ChannelMention {\n  id : Id[ChannelMarker]\n  guild_id : Id[GuildMarker]\n  typ : ChannelType\n  name : String\n}",
     doc: "A channel referenced directly in message content.",
     file: "discord/src/model/message.mbt",
-    line: 227,
+    line: 230,
   },
   {
     pkg: "gaato/discord/model",
@@ -13816,7 +13114,7 @@ let entries_7 : Array[ApiEntry] = [
     signature: "pub(all) struct ChannelPins {\n  items : Array[MessagePin]\n  has_more : Bool\n}",
     doc: "One page from `GET /channels/{channel.id}/messages/pins`.",
     file: "discord/src/model/message.mbt",
-    line: 152,
+    line: 155,
   },
   {
     pkg: "gaato/discord/model",
@@ -14380,7 +13678,7 @@ let entries_7 : Array[ApiEntry] = [
     pkg: "gaato/discord/model",
     name: "Embed",
     kind: "struct",
-    signature: "pub(all) struct Embed {\n  title : String?\n  typ : EmbedType?\n  url : String?\n  description : String?\n  timestamp : Timestamp?\n  color : Int32?\n  footer : EmbedFooter?\n  image : EmbedImage?\n  thumbnail : EmbedThumbnail?\n  video : EmbedVideo?\n  provider : EmbedProvider?\n  author : EmbedAuthor?\n  fields : Array[EmbedField]?\n  components : Array[Component]?\n  flags : EmbedFlags?\n}",
+    signature: "pub(all) struct Embed {\n  title : String?\n  typ : EmbedType?\n  url : String?\n  description : String?\n  timestamp : Timestamp?\n  color : Int32?\n  footer : EmbedFooter?\n  image : EmbedImage?\n  thumbnail : EmbedThumbnail?\n  video : EmbedVideo?\n  audio : EmbedAudio?\n  provider : EmbedProvider?\n  author : EmbedAuthor?\n  fields : Array[EmbedField]?\n  components : Array[Component]?\n  flags : EmbedFlags?\n}",
     doc: "Rich content embedded in a Discord message.\n\nUse `Embed(...)` to construct outgoing embeds from fields Discord accepts\nwhen sending. Embed models remain public records so received metadata can\nbe inspected. Pass outgoing values to\n`Client::create_message(embeds=[...])`, `CommandReply::message(embeds=[...])`,\n`ctx.respond`, or a followup method. Discord applies its documented embed\ncount and text-length limits.\n\n```mbt\ntest \"construct an outgoing embed\" {\n  let embed = @model.Embed(\n    title=\"Build complete\",\n    description=\"All checks passed.\",\n    timestamp=Timestamp(\"2026-07-15T00:00:00Z\"),\n    color=0x57F287,\n    footer=EmbedFooter(\"build 42\"),\n    fields=[\n      EmbedField(\"Target\", \"native\", inline=true),\n      EmbedField(\"Tests\", \"325 passed\", inline=true),\n    ],\n  )\n  json_inspect(embed, content={\n    \"title\": \"Build complete\",\n    \"description\": \"All checks passed.\",\n    \"timestamp\": \"2026-07-15T00:00:00Z\",\n    \"color\": 5763719,\n    \"footer\": { \"text\": \"build 42\" },\n    \"fields\": [\n      { \"name\": \"Target\", \"value\": \"native\", \"inline\": true },\n      { \"name\": \"Tests\", \"value\": \"325 passed\", \"inline\": true },\n    ],\n  })\n}\n```",
     file: "discord/src/model/embed.mbt",
     line: 38,
@@ -14392,7 +13690,7 @@ let entries_7 : Array[ApiEntry] = [
     signature: "pub fn Embed::Embed(title? : String, description? : String, url? : String, timestamp? : Timestamp, color? : Int32, footer? : EmbedFooter, image? : EmbedImage, thumbnail? : EmbedThumbnail, author? : EmbedAuthor, fields? : Array[EmbedField]) -> Self",
     doc: "Construct an embed containing only fields accepted in outgoing payloads.\nReceive-only fields are left unset. The `fields` array is copied so later\nmutations of the caller's array do not affect the embed.",
     file: "discord/src/model/embed.mbt",
-    line: 63,
+    line: 65,
   },
   {
     pkg: "gaato/discord/model",
@@ -14405,12 +13703,30 @@ let entries_7 : Array[ApiEntry] = [
   },
   {
     pkg: "gaato/discord/model",
+    name: "EmbedAudio",
+    kind: "struct",
+    signature: "pub(all) struct EmbedAudio {\n  url : String?\n  proxy_url : String?\n  content_type : String?\n  description : String?\n}",
+    doc: "The media and description of an inline audio preview.",
+    file: "discord/src/model/embed.mbt",
+    line: 326,
+  },
+  {
+    pkg: "gaato/discord/model",
+    name: "EmbedAudio::to_json",
+    kind: "fn",
+    signature: "pub fn EmbedAudio::to_json(Self) -> @json.Json",
+    doc: "",
+    file: "discord/src/model/activity_instance.mbt",
+    line: 1,
+  },
+  {
+    pkg: "gaato/discord/model",
     name: "EmbedAuthor",
     kind: "struct",
     signature: "pub(all) struct EmbedAuthor {\n  name : String\n  url : String?\n  icon_url : String?\n  proxy_icon_url : String?\n}",
     doc: "Author information displayed at the top of an embed.",
     file: "discord/src/model/embed.mbt",
-    line: 328,
+    line: 344,
   },
   {
     pkg: "gaato/discord/model",
@@ -14419,7 +13735,7 @@ let entries_7 : Array[ApiEntry] = [
     signature: "pub fn EmbedAuthor::EmbedAuthor(String, url? : String, icon_url? : String) -> Self",
     doc: "Construct author information for an outgoing embed.",
     file: "discord/src/model/embed.mbt",
-    line: 337,
+    line: 353,
   },
   {
     pkg: "gaato/discord/model",
@@ -14430,10 +13746,6 @@ let entries_7 : Array[ApiEntry] = [
     file: "discord/src/model/activity_instance.mbt",
     line: 1,
   },
-]
-
-///|
-let entries_8 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "EmbedField",
@@ -14441,7 +13753,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub(all) struct EmbedField {\n  name : String\n  value : String\n  inline : Bool?\n}",
     doc: "A named value displayed in an embed's field grid.",
     file: "discord/src/model/embed.mbt",
-    line: 348,
+    line: 364,
   },
   {
     pkg: "gaato/discord/model",
@@ -14450,7 +13762,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedField::EmbedField(String, String, inline? : Bool) -> Self",
     doc: "Construct a field for an outgoing embed.",
     file: "discord/src/model/embed.mbt",
-    line: 356,
+    line: 372,
   },
   {
     pkg: "gaato/discord/model",
@@ -14468,7 +13780,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub(all) struct EmbedFlags(UInt64)",
     doc: "Bit flags describing special rendering behavior of an embed.",
     file: "discord/src/model/embed.mbt",
-    line: 97,
+    line: 100,
   },
   {
     pkg: "gaato/discord/model",
@@ -14477,7 +13789,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedFlags::bits(Self) -> UInt64",
     doc: "The raw bit field.",
     file: "discord/src/model/embed.mbt",
-    line: 107,
+    line: 110,
   },
   {
     pkg: "gaato/discord/model",
@@ -14486,7 +13798,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedFlags::contains_explicit_content() -> Self",
     doc: "The embed's media was flagged as explicit content.\nDiscord's content scanning sets it, possibly after the message is sent:\ncheck the message you send and any later Message Update.",
     file: "discord/src/model/embed.mbt",
-    line: 142,
+    line: 145,
   },
   {
     pkg: "gaato/discord/model",
@@ -14495,7 +13807,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedFlags::contains_gore_content() -> Self",
     doc: "The embed's media was flagged as gore.\nDiscord's content scanning sets it, possibly after the message is sent:\ncheck the message you send and any later Message Update.",
     file: "discord/src/model/embed.mbt",
-    line: 156,
+    line: 159,
   },
   {
     pkg: "gaato/discord/model",
@@ -14504,7 +13816,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedFlags::contains_self_harm_content() -> Self",
     doc: "The embed's media was flagged as self-harm content.\nDiscord's content scanning sets it, possibly after the message is sent:\ncheck the message you send and any later Message Update.",
     file: "discord/src/model/embed.mbt",
-    line: 164,
+    line: 167,
   },
   {
     pkg: "gaato/discord/model",
@@ -14513,7 +13825,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedFlags::from_bits(UInt64) -> Self",
     doc: "Flags from a raw bit field; unknown bits are kept.",
     file: "discord/src/model/embed.mbt",
-    line: 101,
+    line: 104,
   },
   {
     pkg: "gaato/discord/model",
@@ -14522,7 +13834,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedFlags::is_content_inventory_entry() -> Self",
     doc: "The embed is a fallback for a reply to an activity card.",
     file: "discord/src/model/embed.mbt",
-    line: 148,
+    line: 151,
   },
   {
     pkg: "gaato/discord/model",
@@ -14540,7 +13852,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub(all) struct EmbedFooter {\n  text : String\n  icon_url : String?\n  proxy_icon_url : String?\n}",
     doc: "Footer text and optional icon URLs for an embed.",
     file: "discord/src/model/embed.mbt",
-    line: 238,
+    line: 244,
   },
   {
     pkg: "gaato/discord/model",
@@ -14549,7 +13861,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedFooter::EmbedFooter(String, icon_url? : String) -> Self",
     doc: "Construct footer content for an outgoing embed.",
     file: "discord/src/model/embed.mbt",
-    line: 246,
+    line: 252,
   },
   {
     pkg: "gaato/discord/model",
@@ -14567,7 +13879,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub(all) struct EmbedImage {\n  url : String\n  proxy_url : String?\n  height : Int32?\n  width : Int32?\n  content_type : String?\n  placeholder : String?\n  placeholder_version : Int32?\n  description : String?\n  flags : Int32?\n}",
     doc: "Image media displayed within an embed.",
     file: "discord/src/model/embed.mbt",
-    line: 256,
+    line: 262,
   },
   {
     pkg: "gaato/discord/model",
@@ -14576,7 +13888,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedImage::EmbedImage(String) -> Self",
     doc: "Construct image media for an outgoing embed.",
     file: "discord/src/model/embed.mbt",
-    line: 271,
+    line: 277,
   },
   {
     pkg: "gaato/discord/model",
@@ -14594,7 +13906,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub(all) struct EmbedProvider {\n  name : String?\n  url : String?\n}",
     doc: "Attribution information for the provider of an embed.",
     file: "discord/src/model/embed.mbt",
-    line: 320,
+    line: 336,
   },
   {
     pkg: "gaato/discord/model",
@@ -14612,7 +13924,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub(all) struct EmbedThumbnail {\n  url : String\n  proxy_url : String?\n  height : Int32?\n  width : Int32?\n}",
     doc: "Thumbnail media displayed beside an embed.",
     file: "discord/src/model/embed.mbt",
-    line: 288,
+    line: 294,
   },
   {
     pkg: "gaato/discord/model",
@@ -14621,7 +13933,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedThumbnail::EmbedThumbnail(String) -> Self",
     doc: "Construct thumbnail media for an outgoing embed.",
     file: "discord/src/model/embed.mbt",
-    line: 297,
+    line: 303,
   },
   {
     pkg: "gaato/discord/model",
@@ -14636,10 +13948,10 @@ let entries_8 : Array[ApiEntry] = [
     pkg: "gaato/discord/model",
     name: "EmbedType",
     kind: "enum",
-    signature: "pub(all) enum EmbedType {\n  Rich\n  Image\n  Video\n  Gifv\n  Article\n  Link\n  AutoModerationMessage\n  PollResult\n  Components\n  Unknown(String)\n}",
+    signature: "pub(all) enum EmbedType {\n  Rich\n  Image\n  Video\n  Audio\n  Gifv\n  Article\n  Link\n  AutoModerationMessage\n  PollResult\n  Components\n  Unknown(String)\n}",
     doc: "The string discriminator describing an embed's rendering category.",
     file: "discord/src/model/embed.mbt",
-    line: 172,
+    line: 175,
   },
   {
     pkg: "gaato/discord/model",
@@ -14648,7 +13960,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedType::from_string(String) -> Self",
     doc: "The `EmbedType` for its Discord string value; unknown values become `Unknown(s)`.",
     file: "discord/src/model/embed.mbt",
-    line: 205,
+    line: 210,
   },
   {
     pkg: "gaato/discord/model",
@@ -14666,7 +13978,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub fn EmbedType::to_string(Self) -> String",
     doc: "The Discord string value of this `EmbedType`.",
     file: "discord/src/model/embed.mbt",
-    line: 188,
+    line: 192,
   },
   {
     pkg: "gaato/discord/model",
@@ -14675,7 +13987,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub(all) struct EmbedVideo {\n  url : String?\n  proxy_url : String?\n  height : Int32?\n  width : Int32?\n  content_type : String?\n  placeholder : String?\n  placeholder_version : Int32?\n  description : String?\n  flags : Int32?\n}",
     doc: "Video media attached to an embed.",
     file: "discord/src/model/embed.mbt",
-    line: 304,
+    line: 310,
   },
   {
     pkg: "gaato/discord/model",
@@ -15118,6 +14430,10 @@ let entries_8 : Array[ApiEntry] = [
     file: "discord/src/model/activity_instance.mbt",
     line: 1,
   },
+]
+
+///|
+let entries_8 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "GameDirectMessage",
@@ -15710,7 +15026,7 @@ let entries_8 : Array[ApiEntry] = [
     signature: "pub(all) struct GuildMessageSearchResults {\n  doing_deep_historical_index : Bool?\n  documents_indexed : Int32?\n  total_results : Int32?\n  messages : Array[Array[Message]]?\n  threads : Array[Channel]?\n  members : Array[ThreadMember]?\n  retry_after : Int32?\n  code : Int32?\n  message : String?\n}",
     doc: "A guild message search response. All fields are optional because Discord\nreturns either completed results or an HTTP 202 indexing response. When\n`retry_after` is `Some`, the search index was not ready and the caller\nshould retry after that many seconds.",
     file: "discord/src/model/message.mbt",
-    line: 51,
+    line: 54,
   },
   {
     pkg: "gaato/discord/model",
@@ -16234,10 +15550,6 @@ let entries_8 : Array[ApiEntry] = [
     file: "discord/src/model/activity_instance.mbt",
     line: 1,
   },
-]
-
-///|
-let entries_9 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "GuildTemplateRole",
@@ -16922,6 +16234,10 @@ let entries_9 : Array[ApiEntry] = [
     file: "discord/src/model/interaction.mbt",
     line: 373,
   },
+]
+
+///|
+let entries_9 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "InteractionCallback::to_json",
@@ -17439,7 +16755,7 @@ let entries_9 : Array[ApiEntry] = [
     pkg: "gaato/discord/model",
     name: "Message",
     kind: "struct",
-    signature: "pub(all) struct Message {\n  id : Id[MessageMarker]\n  channel_id : Id[ChannelMarker]\n  author : User\n  content : String\n  timestamp : Timestamp\n  edited_timestamp : Nullable[Timestamp]\n  tts : Bool\n  mention_everyone : Bool\n  mentions : Array[User]\n  mention_roles : Array[Id[RoleMarker]]\n  mention_channels : Array[ChannelMention]?\n  attachments : Array[Attachment]\n  embeds : Array[Embed]\n  reactions : Array[Reaction]?\n  nonce : Nonce?\n  pinned : Bool\n  webhook_id : Id[WebhookMarker]?\n  typ : MessageType\n  activity : MessageActivity?\n  application_id : Id[ApplicationMarker]?\n  message_reference : MessageReference?\n  flags : MessageFlags?\n  referenced_message : Nullable[Message]?\n  thread : Channel?\n  components : Array[Component]?\n  sticker_items : Array[StickerItem]?\n  position : Int32?\n  role_subscription_data : RoleSubscriptionData?\n  poll : Poll?\n  call : MessageCall?\n  application : Application?\n  interaction_metadata : MessageInteractionMetadata?\n  resolved : ResolvedData?\n  message_snapshots : Array[MessageSnapshot]?\n  shared_client_theme : SharedClientTheme?\n}",
+    signature: "pub(all) struct Message {\n  id : Id[MessageMarker]\n  channel_id : Id[ChannelMarker]\n  author : User\n  content : String\n  timestamp : Timestamp\n  edited_timestamp : Nullable[Timestamp]\n  tts : Bool\n  mention_everyone : Bool\n  mentions : Array[User]\n  mention_roles : Array[Id[RoleMarker]]\n  mention_channels : Array[ChannelMention]?\n  attachments : Array[Attachment]\n  embeds : Array[Embed]\n  reactions : Array[Reaction]?\n  nonce : Nonce?\n  pinned : Bool\n  webhook_id : Id[WebhookMarker]?\n  typ : MessageType\n  activity : MessageActivity?\n  application_id : Id[ApplicationMarker]?\n  message_reference : MessageReference?\n  flags : MessageFlags?\n  referenced_message : Nullable[Message]?\n  thread : Channel?\n  components : Array[Component]?\n  sticker_items : Array[StickerItem]?\n  position : Int32?\n  role_subscription_data : RoleSubscriptionData?\n  poll : Poll?\n  call : MessageCall?\n  application : Application?\n  interaction_metadata : MessageInteractionMetadata?\n  resolved : ResolvedData?\n  message_snapshots : Array[MessageSnapshot]?\n  shared_client_theme : SharedClientTheme?\n  actor : User?\n}",
     doc: "A message sent to a Discord channel.",
     file: "discord/src/model/message.mbt",
     line: 4,
@@ -17460,7 +16776,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) struct MessageActivity {\n  typ : MessageActivityType\n  party_id : String?\n}",
     doc: "Rich Presence activity metadata attached to a message.",
     file: "discord/src/model/message.mbt",
-    line: 303,
+    line: 306,
   },
   {
     pkg: "gaato/discord/model",
@@ -17478,7 +16794,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) enum MessageActivityType {\n  Join\n  Spectate\n  Listen\n  JoinRequest\n  StreamRequest\n  Unknown(Int32)\n}",
     doc: "The Rich Presence action represented by a message activity.",
     file: "discord/src/model/message.mbt",
-    line: 494,
+    line: 497,
   },
   {
     pkg: "gaato/discord/model",
@@ -17487,7 +16803,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageActivityType::from_int(Int32) -> Self",
     doc: "The `MessageActivityType` for its Discord integer value; unknown values become `Unknown(n)`.",
     file: "discord/src/model/message.mbt",
-    line: 518,
+    line: 521,
   },
   {
     pkg: "gaato/discord/model",
@@ -17496,7 +16812,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageActivityType::to_int(Self) -> Int32",
     doc: "The Discord integer value of this `MessageActivityType`.",
     file: "discord/src/model/message.mbt",
-    line: 505,
+    line: 508,
   },
   {
     pkg: "gaato/discord/model",
@@ -17514,7 +16830,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) struct MessageCall {\n  participants : Array[Id[UserMarker]]\n  ended_timestamp : Nullable[Timestamp]?\n}",
     doc: "Participant and end-time data for a call message.",
     file: "discord/src/model/message.mbt",
-    line: 322,
+    line: 325,
   },
   {
     pkg: "gaato/discord/model",
@@ -17577,7 +16893,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) struct MessageFlags(UInt64)",
     doc: "Bit flags describing delivery and presentation behavior of a message.",
     file: "discord/src/model/message.mbt",
-    line: 592,
+    line: 595,
   },
   {
     pkg: "gaato/discord/model",
@@ -17586,7 +16902,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::bits(Self) -> UInt64",
     doc: "The raw bit field.",
     file: "discord/src/model/message.mbt",
-    line: 608,
+    line: 611,
   },
   {
     pkg: "gaato/discord/model",
@@ -17595,7 +16911,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::contains(Self, Self) -> Bool",
     doc: "Whether every flag in `other` is set.",
     file: "discord/src/model/message.mbt",
-    line: 614,
+    line: 617,
   },
   {
     pkg: "gaato/discord/model",
@@ -17604,7 +16920,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::crossposted() -> Self",
     doc: "The message has been published to subscribed channels.",
     file: "discord/src/model/message.mbt",
-    line: 665,
+    line: 668,
   },
   {
     pkg: "gaato/discord/model",
@@ -17613,7 +16929,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::ephemeral() -> Self",
     doc: "The message is only visible to the user who invoked the interaction.",
     file: "discord/src/model/message.mbt",
-    line: 701,
+    line: 704,
   },
   {
     pkg: "gaato/discord/model",
@@ -17622,7 +16938,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::failed_to_mention_some_roles_in_thread() -> Self",
     doc: "Some roles mentioned in the message could not be added to the thread.",
     file: "discord/src/model/message.mbt",
-    line: 713,
+    line: 716,
   },
   {
     pkg: "gaato/discord/model",
@@ -17631,7 +16947,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::from_bits(UInt64) -> Self",
     doc: "Flags from a raw bit field; unknown bits are kept.",
     file: "discord/src/model/message.mbt",
-    line: 602,
+    line: 605,
   },
   {
     pkg: "gaato/discord/model",
@@ -17640,7 +16956,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::has_snapshot() -> Self",
     doc: "The message carries a snapshot of a forwarded message.",
     file: "discord/src/model/message.mbt",
-    line: 737,
+    line: 740,
   },
   {
     pkg: "gaato/discord/model",
@@ -17649,7 +16965,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::has_thread() -> Self",
     doc: "The message has an associated thread with the same ID as the message.",
     file: "discord/src/model/message.mbt",
-    line: 695,
+    line: 698,
   },
   {
     pkg: "gaato/discord/model",
@@ -17658,7 +16974,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::is_components_v2() -> Self",
     doc: "The message uses the components V2 layout instead of content and embeds.",
     file: "discord/src/model/message.mbt",
-    line: 743,
+    line: 746,
   },
   {
     pkg: "gaato/discord/model",
@@ -17667,7 +16983,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::is_crosspost() -> Self",
     doc: "The message originated from a followed channel's announcement.",
     file: "discord/src/model/message.mbt",
-    line: 671,
+    line: 674,
   },
   {
     pkg: "gaato/discord/model",
@@ -17676,7 +16992,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::is_voice_message() -> Self",
     doc: "The message is a voice message.",
     file: "discord/src/model/message.mbt",
-    line: 731,
+    line: 734,
   },
   {
     pkg: "gaato/discord/model",
@@ -17685,7 +17001,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::loading() -> Self",
     doc: "The message is an interaction response that is still deferred (\"thinking\").",
     file: "discord/src/model/message.mbt",
-    line: 707,
+    line: 710,
   },
   {
     pkg: "gaato/discord/model",
@@ -17694,7 +17010,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::none() -> Self",
     doc: "No flags set.",
     file: "discord/src/model/message.mbt",
-    line: 596,
+    line: 599,
   },
   {
     pkg: "gaato/discord/model",
@@ -17703,7 +17019,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::should_show_link_not_discord_warning() -> Self",
     doc: "Bit `1 << 10`, which Discord sets but does not document.",
     file: "discord/src/model/message.mbt",
-    line: 719,
+    line: 722,
   },
   {
     pkg: "gaato/discord/model",
@@ -17712,7 +17028,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::source_message_deleted() -> Self",
     doc: "The source message of this crosspost has been deleted.",
     file: "discord/src/model/message.mbt",
-    line: 683,
+    line: 686,
   },
   {
     pkg: "gaato/discord/model",
@@ -17721,7 +17037,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::suppress_embeds() -> Self",
     doc: "Do not include any embeds when serializing the message.",
     file: "discord/src/model/message.mbt",
-    line: 677,
+    line: 680,
   },
   {
     pkg: "gaato/discord/model",
@@ -17730,7 +17046,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::suppress_notifications() -> Self",
     doc: "The message does not trigger push or desktop notifications.",
     file: "discord/src/model/message.mbt",
-    line: 725,
+    line: 728,
   },
   {
     pkg: "gaato/discord/model",
@@ -17748,7 +17064,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageFlags::urgent() -> Self",
     doc: "The message came from Discord's urgent message system.",
     file: "discord/src/model/message.mbt",
-    line: 689,
+    line: 692,
   },
   {
     pkg: "gaato/discord/model",
@@ -17766,7 +17082,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) struct MessageInteractionMetadata {\n  id : Id[InteractionMarker]\n  typ : InteractionType\n  user : User\n  authorizing_integration_owners : Map[String, String]\n  original_response_message_id : Id[MessageMarker]?\n  target_user : User?\n  target_message_id : Id[MessageMarker]?\n  interacted_message_id : Id[MessageMarker]?\n  triggering_interaction_metadata : MessageInteractionMetadata?\n}",
     doc: "Metadata identifying the interaction that produced a message.\n\nThe optional fields cover the documented command, component, and modal\nvariants. `type` determines which subset is present.",
     file: "discord/src/model/message.mbt",
-    line: 69,
+    line: 72,
   },
   {
     pkg: "gaato/discord/model",
@@ -17793,7 +17109,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) struct MessagePin {\n  pinned_at : Timestamp\n  message : Message\n}",
     doc: "One entry returned by the paginated channel-pins endpoint.",
     file: "discord/src/model/message.mbt",
-    line: 144,
+    line: 147,
   },
   {
     pkg: "gaato/discord/model",
@@ -17901,7 +17217,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) struct MessageReference {\n  typ : MessageReferenceType?\n  message_id : Id[MessageMarker]?\n  channel_id : Id[ChannelMarker]?\n  guild_id : Id[GuildMarker]?\n  fail_if_not_exists : Bool?\n}",
     doc: "Origin identifiers and delivery behavior for a message reference.",
     file: "discord/src/model/message.mbt",
-    line: 311,
+    line: 314,
   },
   {
     pkg: "gaato/discord/model",
@@ -17919,7 +17235,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) enum MessageReferenceType {\n  Default\n  Forward\n  Unknown(Int32)\n}",
     doc: "The reference mode used for a reply or forwarded message.",
     file: "discord/src/model/message.mbt",
-    line: 548,
+    line: 551,
   },
   {
     pkg: "gaato/discord/model",
@@ -17928,7 +17244,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageReferenceType::from_int(Int32) -> Self",
     doc: "The `MessageReferenceType` for its Discord integer value; unknown values become `Unknown(n)`.",
     file: "discord/src/model/message.mbt",
-    line: 566,
+    line: 569,
   },
   {
     pkg: "gaato/discord/model",
@@ -17937,7 +17253,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageReferenceType::to_int(Self) -> Int32",
     doc: "The Discord integer value of this `MessageReferenceType`.",
     file: "discord/src/model/message.mbt",
-    line: 556,
+    line: 559,
   },
   {
     pkg: "gaato/discord/model",
@@ -17955,7 +17271,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) struct MessageSnapshot {\n  message : MessageSnapshotContent\n}",
     doc: "A forwarded message snapshot.",
     file: "discord/src/model/message.mbt",
-    line: 84,
+    line: 87,
   },
   {
     pkg: "gaato/discord/model",
@@ -17973,7 +17289,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) struct MessageSnapshotContent {\n  typ : MessageType?\n  content : String?\n  embeds : Array[Embed]?\n  attachments : Array[Attachment]?\n  timestamp : Timestamp?\n  edited_timestamp : Nullable[Timestamp]?\n  flags : MessageFlags?\n  mentions : Array[User]?\n  mention_roles : Array[Id[RoleMarker]]?\n  sticker_items : Array[StickerItem]?\n  components : Array[Component]?\n}",
     doc: "The documented subset of a message retained in a forwarded snapshot.",
     file: "discord/src/model/message.mbt",
-    line: 91,
+    line: 94,
   },
   {
     pkg: "gaato/discord/model",
@@ -17991,7 +17307,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub(all) enum MessageType {\n  Default\n  RecipientAdd\n  RecipientRemove\n  Call\n  ChannelNameChange\n  ChannelIconChange\n  ChannelPinnedMessage\n  UserJoin\n  GuildBoost\n  GuildBoostTier1\n  GuildBoostTier2\n  GuildBoostTier3\n  ChannelFollowAdd\n  GuildDiscoveryDisqualified\n  GuildDiscoveryRequalified\n  GuildDiscoveryGracePeriodInitialWarning\n  GuildDiscoveryGracePeriodFinalWarning\n  ThreadCreated\n  Reply\n  ChatInputCommand\n  ThreadStarterMessage\n  GuildInviteReminder\n  ContextMenuCommand\n  AutoModerationAction\n  RoleSubscriptionPurchase\n  InteractionPremiumUpsell\n  StageStart\n  StageEnd\n  StageSpeaker\n  StageRaiseHand\n  StageTopic\n  GuildApplicationPremiumSubscription\n  GuildIncidentAlertModeEnabled\n  GuildIncidentAlertModeDisabled\n  GuildIncidentReportRaid\n  GuildIncidentReportFalseAlarm\n  PurchaseNotification\n  PollResult\n  Unknown(Int32)\n}",
     doc: "The system or user event category represented by a message.",
     file: "discord/src/model/message.mbt",
-    line: 341,
+    line: 344,
   },
   {
     pkg: "gaato/discord/model",
@@ -18000,7 +17316,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageType::from_int(Int32) -> Self",
     doc: "The `MessageType` for its Discord integer value; unknown values become `Unknown(n)`.",
     file: "discord/src/model/message.mbt",
-    line: 431,
+    line: 434,
   },
   {
     pkg: "gaato/discord/model",
@@ -18009,7 +17325,7 @@ let entries_9 : Array[ApiEntry] = [
     signature: "pub fn MessageType::to_int(Self) -> Int32",
     doc: "The Discord integer value of this `MessageType`.",
     file: "discord/src/model/message.mbt",
-    line: 385,
+    line: 388,
   },
   {
     pkg: "gaato/discord/model",
@@ -18038,10 +17354,6 @@ let entries_9 : Array[ApiEntry] = [
     file: "discord/src/model/message_event.mbt",
     line: 34,
   },
-]
-
-///|
-let entries_10 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "MfaLevel",
@@ -18121,7 +17433,7 @@ let entries_10 : Array[ApiEntry] = [
     signature: "pub(all) enum Nonce {\n  Str(String)\n  Num(Int64)\n}",
     doc: "A client nonce represented as either its string or integer wire form.",
     file: "discord/src/model/message.mbt",
-    line: 188,
+    line: 191,
   },
   {
     pkg: "gaato/discord/model",
@@ -18726,6 +18038,10 @@ let entries_10 : Array[ApiEntry] = [
     file: "discord/src/model/permissions.mbt",
     line: 376,
   },
+]
+
+///|
+let entries_10 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "Permissions::priority_speaker",
@@ -19291,7 +18607,7 @@ let entries_10 : Array[ApiEntry] = [
     signature: "pub(all) struct Reaction {\n  count : Int32\n  count_details : ReactionCountDetails\n  me : Bool\n  me_burst : Bool\n  emoji : Emoji\n  burst_colors : Array[String]\n}",
     doc: "Aggregate reaction state for one emoji on a message.",
     file: "discord/src/model/message.mbt",
-    line: 237,
+    line: 240,
   },
   {
     pkg: "gaato/discord/model",
@@ -19309,7 +18625,7 @@ let entries_10 : Array[ApiEntry] = [
     signature: "pub(all) struct ReactionCountDetails {\n  burst : Int32\n  normal : Int32\n}",
     doc: "Normal and burst reaction counts for a reaction.",
     file: "discord/src/model/message.mbt",
-    line: 249,
+    line: 252,
   },
   {
     pkg: "gaato/discord/model",
@@ -19327,7 +18643,7 @@ let entries_10 : Array[ApiEntry] = [
     signature: "pub(all) enum ReactionType {\n  Normal\n  Burst\n  Unknown(Int32)\n}",
     doc: "Whether a reaction is a normal or a burst (super) reaction, as selected\nby the `type` query parameter of the reaction endpoints.",
     file: "discord/src/model/message.mbt",
-    line: 259,
+    line: 262,
   },
   {
     pkg: "gaato/discord/model",
@@ -19336,7 +18652,7 @@ let entries_10 : Array[ApiEntry] = [
     signature: "pub fn ReactionType::from_int(Int32) -> Self",
     doc: "The `ReactionType` for its Discord integer value; unknown values become `Unknown(n)`.",
     file: "discord/src/model/message.mbt",
-    line: 277,
+    line: 280,
   },
   {
     pkg: "gaato/discord/model",
@@ -19345,7 +18661,7 @@ let entries_10 : Array[ApiEntry] = [
     signature: "pub fn ReactionType::to_int(Self) -> Int32",
     doc: "The Discord integer value of this `ReactionType`.",
     file: "discord/src/model/message.mbt",
-    line: 267,
+    line: 270,
   },
   {
     pkg: "gaato/discord/model",
@@ -19597,7 +18913,7 @@ let entries_10 : Array[ApiEntry] = [
     signature: "pub(all) struct RoleSubscriptionData {\n  role_subscription_listing_id : Id[SkuMarker]\n  tier_name : String\n  total_months_subscribed : Int32\n  is_renewal : Bool\n}",
     doc: "Subscription tier data attached to a role purchase message.",
     file: "discord/src/model/message.mbt",
-    line: 330,
+    line: 333,
   },
   {
     pkg: "gaato/discord/model",
@@ -19759,7 +19075,7 @@ let entries_10 : Array[ApiEntry] = [
     signature: "pub(all) struct SharedClientTheme {\n  colors : Array[String]\n  gradient_angle : Int32\n  base_mix : Int32\n  base_theme : Nullable[BaseTheme]?\n}",
     doc: "Theme colors shared by an activity-card message.",
     file: "discord/src/model/message.mbt",
-    line: 108,
+    line: 111,
   },
   {
     pkg: "gaato/discord/model",
@@ -19842,10 +19158,6 @@ let entries_10 : Array[ApiEntry] = [
     file: "discord/src/model/monetization.mbt",
     line: 275,
   },
-]
-
-///|
-let entries_11 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "SkuFlags::none",
@@ -20530,6 +19842,10 @@ let entries_11 : Array[ApiEntry] = [
     file: "discord/src/model/id_aliases.mbt",
     line: 91,
   },
+]
+
+///|
+let entries_11 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "TeamMarker",
@@ -21646,10 +20962,6 @@ let entries_11 : Array[ApiEntry] = [
     file: "discord/src/model/activity_instance.mbt",
     line: 1,
   },
-]
-
-///|
-let entries_12 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/model",
     name: "WebhookType",
@@ -21829,15 +21141,6 @@ let entries_12 : Array[ApiEntry] = [
     doc: "Serializes shard Identify calls per Discord's `max_concurrency` buckets.\nOne queue instance must be shared by every shard of a bot; cross-process\ndeployments can substitute their own implementation.",
     file: "discord/src/queue/queue.mbt",
     line: 5,
-  },
-  {
-    pkg: "gaato/discord/queue",
-    name: "InMemoryQueue",
-    kind: "struct",
-    signature: "pub struct InMemoryQueue {\n  // private fields\n}",
-    doc: "In-process identify queue: `shard_id % max_concurrency` buckets, at most\none Identify per bucket per `spacing_ms` (default 5 seconds plus margin).",
-    file: "discord/src/queue/queue.mbt",
-    line: 21,
   },
   {
     pkg: "gaato/discord/queue",
@@ -22032,7 +21335,7 @@ let entries_12 : Array[ApiEntry] = [
     pkg: "gaato/discord/util",
     name: "CdnImageFormat",
     kind: "enum",
-    signature: "pub(all) enum CdnImageFormat {\n  Png\n  Jpeg\n  Webp\n  Gif\n}",
+    signature: "pub(all) enum CdnImageFormat {\n  Png\n  Jpeg\n  Webp\n  Gif\n  Avif\n}",
     doc: "A raster image format accepted by Discord's CDN.",
     file: "discord/src/util/cdn.mbt",
     line: 7,
@@ -22044,7 +21347,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub(all) suberror CdnUrlError {\n  InvalidSize(Int32)\n  UnsupportedStickerFormat(Int32)\n  UnsupportedFormat(endpoint~ : String, format~ : CdnImageFormat)\n}",
     doc: "Invalid CDN URL parameters rejected before a request is made.",
     file: "discord/src/util/cdn.mbt",
-    line: 27,
+    line: 29,
   },
   {
     pkg: "gaato/discord/util",
@@ -22071,7 +21374,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn application_cover_url(@model.Id[@model.ApplicationMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build an application cover image CDN URL. The cover shares the icon's\n`app-icons` directory.",
     file: "discord/src/util/cdn.mbt",
-    line: 347,
+    line: 350,
   },
   {
     pkg: "gaato/discord/util",
@@ -22080,7 +21383,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn application_icon_url(@model.Id[@model.ApplicationMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build an application icon CDN URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 329,
+    line: 332,
   },
   {
     pkg: "gaato/discord/util",
@@ -22098,7 +21401,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn avatar_decoration_url(@model.ImageHash, size? : Int32) -> String raise CdnUrlError",
     doc: "Build an avatar decoration CDN URL from `AvatarDecorationData::asset`.\nDecorations are served as PNG only.",
     file: "discord/src/util/cdn.mbt",
-    line: 222,
+    line: 225,
   },
   {
     pkg: "gaato/discord/util",
@@ -22143,7 +21446,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn default_user_avatar_url(@model.Id[@model.UserMarker]) -> String",
     doc: "Build a default avatar URL for Discord's username system.\n\nThe avatar index is `(user_id >> 22) % 6`.\n\n```mbt\ntest \"derive the default avatar from a snowflake\" {\n  let user_id : @model.UserId = Id(1UL << 22)\n  inspect(\n    @util.default_user_avatar_url(user_id),\n    content=\"https://cdn.discordapp.com/embed/avatars/1.png\",\n  )\n}\n```",
     file: "discord/src/util/cdn.mbt",
-    line: 129,
+    line: 132,
   },
   {
     pkg: "gaato/discord/util",
@@ -22152,7 +21455,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn display_avatar_url(@model.User, guild_member? : (@model.Id[@model.GuildMarker], @model.GuildMember), format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build the URL of the avatar Discord clients display for `user`: the guild\nmember avatar when `guild_member` carries one, otherwise the user avatar,\notherwise the default avatar. `format` and `size` do not apply to the\ndefault avatar, which is always a fixed-size PNG.",
     file: "discord/src/util/cdn.mbt",
-    line: 192,
+    line: 195,
   },
   {
     pkg: "gaato/discord/util",
@@ -22161,7 +21464,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn emoji_url(@model.Id[@model.EmojiMarker], format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a custom emoji CDN URL. PNG is the default when no format is given.",
     file: "discord/src/util/cdn.mbt",
-    line: 375,
+    line: 378,
   },
   {
     pkg: "gaato/discord/util",
@@ -22188,7 +21491,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn guild_banner_url(@model.Id[@model.GuildMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a guild banner CDN URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 245,
+    line: 248,
   },
   {
     pkg: "gaato/discord/util",
@@ -22197,7 +21500,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn guild_discovery_splash_url(@model.Id[@model.GuildMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a guild discovery-splash CDN URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 267,
+    line: 270,
   },
   {
     pkg: "gaato/discord/util",
@@ -22206,7 +21509,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn guild_icon_url(@model.Id[@model.GuildMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a guild icon CDN URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 234,
+    line: 237,
   },
   {
     pkg: "gaato/discord/util",
@@ -22215,7 +21518,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn guild_member_avatar_url(@model.Id[@model.GuildMarker], @model.Id[@model.UserMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build the CDN URL of the avatar a member set for one guild\n(`GuildMember::avatar`). `display_avatar_url` picks between this, the user\navatar, and the default avatar.",
     file: "discord/src/util/cdn.mbt",
-    line: 155,
+    line: 158,
   },
   {
     pkg: "gaato/discord/util",
@@ -22224,7 +21527,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn guild_member_banner_url(@model.Id[@model.GuildMarker], @model.Id[@model.UserMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build the CDN URL of the banner a member set for one guild.",
     file: "discord/src/util/cdn.mbt",
-    line: 172,
+    line: 175,
   },
   {
     pkg: "gaato/discord/util",
@@ -22233,7 +21536,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn guild_splash_url(@model.Id[@model.GuildMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a guild invite-splash CDN URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 256,
+    line: 259,
   },
   {
     pkg: "gaato/discord/util",
@@ -22242,7 +21545,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn guild_tag_badge_url(@model.Id[@model.GuildMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a guild tag badge CDN URL from `UserPrimaryGuild::badge`.",
     file: "discord/src/util/cdn.mbt",
-    line: 284,
+    line: 287,
   },
   {
     pkg: "gaato/discord/util",
@@ -22251,7 +21554,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn legacy_default_user_avatar_url(Int32) -> String",
     doc: "Build a legacy discriminator-based default avatar URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 136,
+    line: 139,
   },
   {
     pkg: "gaato/discord/util",
@@ -22260,7 +21563,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn role_icon_url(@model.Id[@model.RoleMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a role icon CDN URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 301,
+    line: 304,
   },
   {
     pkg: "gaato/discord/util",
@@ -22278,7 +21581,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn scheduled_event_cover_url(@model.Id[@model.ScheduledEventMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a guild scheduled event cover image CDN URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 312,
+    line: 315,
   },
   {
     pkg: "gaato/discord/util",
@@ -22305,7 +21608,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn sticker_pack_banner_url(@model.Id[@model.GenericMarker], format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a sticker pack banner CDN URL from `StickerPack::banner_asset_id`.\nEvery pack banner lives under Discord's own sticker application.",
     file: "discord/src/util/cdn.mbt",
-    line: 411,
+    line: 414,
   },
   {
     pkg: "gaato/discord/util",
@@ -22314,7 +21617,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn sticker_url(@model.Id[@model.StickerMarker], format~ : @model.StickerFormatType) -> String raise CdnUrlError",
     doc: "Build a sticker CDN URL. Sticker format is required because the ID alone\ndoes not encode whether the asset is PNG/APNG, Lottie JSON, or GIF.\nStickers have fixed size; GIF stickers use the media host.",
     file: "discord/src/util/cdn.mbt",
-    line: 388,
+    line: 391,
   },
   {
     pkg: "gaato/discord/util",
@@ -22323,7 +21626,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn team_icon_url(@model.Id[@model.TeamMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a team icon CDN URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 364,
+    line: 367,
   },
   {
     pkg: "gaato/discord/util",
@@ -22343,14 +21646,18 @@ let entries_12 : Array[ApiEntry] = [
     file: "discord/src/util/format.mbt",
     line: 107,
   },
+]
+
+///|
+let entries_12 : Array[ApiEntry] = [
   {
     pkg: "gaato/discord/util",
     name: "user_avatar_url",
     kind: "fn",
     signature: "pub fn user_avatar_url(@model.Id[@model.UserMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
-    doc: "Build a user avatar CDN URL. Animated hashes default to GIF; other hashes\ndefault to PNG.\n\n```mbt\ntest \"build avatar and emoji CDN URLs\" {\n  let user_id : @model.UserId = Id(42UL)\n  inspect(\n    @util.user_avatar_url(user_id, ImageHash(\"a_deadbeef\"), size=128),\n    content=\"https://cdn.discordapp.com/avatars/42/a_deadbeef.gif?size=128\",\n  )\n  let emoji_id : @model.EmojiId = Id(7UL)\n  inspect(\n    @util.emoji_url(emoji_id, format=Webp, size=64),\n    content=\"https://cdn.discordapp.com/emojis/7.webp?size=64\",\n  )\n}\n```",
+    doc: "Build a user avatar CDN URL. Animated hashes default to GIF; other hashes\ndefault to PNG. Request `Avif` or `Webp` to preserve animation even for\nuploads that Discord cannot convert cleanly to GIF.\n\n```mbt\ntest \"build avatar and emoji CDN URLs\" {\n  let user_id : @model.UserId = Id(42UL)\n  inspect(\n    @util.user_avatar_url(user_id, ImageHash(\"a_deadbeef\"), size=128),\n    content=\"https://cdn.discordapp.com/avatars/42/a_deadbeef.gif?size=128\",\n  )\n  let emoji_id : @model.EmojiId = Id(7UL)\n  inspect(\n    @util.emoji_url(emoji_id, format=Webp, size=64),\n    content=\"https://cdn.discordapp.com/emojis/7.webp?size=64\",\n  )\n}\n```",
     file: "discord/src/util/cdn.mbt",
-    line: 106,
+    line: 109,
   },
   {
     pkg: "gaato/discord/util",
@@ -22359,7 +21666,7 @@ let entries_12 : Array[ApiEntry] = [
     signature: "pub fn user_banner_url(@model.Id[@model.UserMarker], @model.ImageHash, format? : CdnImageFormat, size? : Int32) -> String raise CdnUrlError",
     doc: "Build a user profile banner CDN URL.",
     file: "discord/src/util/cdn.mbt",
-    line: 142,
+    line: 145,
   },
   {
     pkg: "gaato/discord/util",
@@ -22369,15 +21676,6 @@ let entries_12 : Array[ApiEntry] = [
     doc: "Format a user mention.\n\n```mbt\ntest \"format Discord mentions\" {\n  let user_id : @model.UserId = Id(10UL)\n  let channel_id : @model.ChannelId = Id(20UL)\n  let command_id : @model.CommandId = Id(30UL)\n  inspect(@util.user_mention(user_id), content=\"<@10>\")\n  inspect(@util.channel_mention(channel_id), content=\"<#20>\")\n  inspect(\n    @util.slash_command_mention(name=\"echo text\", command_id~),\n    content=\"</echo text:30>\",\n  )\n}\n```",
     file: "discord/src/util/format.mbt",
     line: 17,
-  },
-  {
-    pkg: "gaato/discord/verify",
-    name: "InteractionVerifier",
-    kind: "struct",
-    signature: "pub struct InteractionVerifier {\n  // private fields\n}",
-    doc: "A validated and expanded Discord interaction public key.\n\nConstruct one verifier per application public key and reuse it across\nrequests. The expanded Ed25519 key is immutable and safe to share.",
-    file: "discord/src/verify/verify.mbt",
-    line: 15,
   },
   {
     pkg: "gaato/discord/verify",

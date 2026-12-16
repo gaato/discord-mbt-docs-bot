@@ -1,12 +1,12 @@
 name: Canary
 
-# Runs scripts/gates.sh, the test job of deploy.yml, on the latest and nightly
-# toolchains. The canary only tests: deploying needs secrets and stays in
+# Runs the deploy.yml gates on latest, 1.0-rc and nightly. Only 0.10.22 uses
+# legacy-ref for socket compatibility. Deploying needs secrets and stays in
 # deploy.yml. zlib1g-dev is for the native gateway.
 
 on:
   schedule:
-    # 07:17 JST, after gaato/moonbit-docker rebuilds the latest and nightly images.
+    # 07:17 JST, after gaato/moonbit-docker rebuilds the toolchain images.
     - cron: "17 22 * * *"
   workflow_dispatch:
 
@@ -17,5 +17,6 @@ jobs:
   canary:
     uses: gaato/.github/.github/workflows/moonbit-canary.yml@main
     with:
+      legacy-ref: d1aac221adb1af91ae059bf89cdb608f39df83b8 # Last main before the 1.0 migration
       gates: scripts/gates.sh
       setup: apt-get update && apt-get install -y --no-install-recommends zlib1g-dev

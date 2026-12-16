@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The MoonBit gates: format, type checks, and tests on the native and js
 # targets. The test job in deploy.yml runs them on the pinned toolchain before
-# a deploy, and the canary (canary.yml) on the latest and nightly ones, both
+# a deploy, and the canary (canary.yml) on latest, 1.0-rc and nightly, both
 # through this script so the two cannot drift.
 set -euo pipefail
 cd "$(dirname "$0")/.."

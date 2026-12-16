@@ -19,7 +19,7 @@ permissions:
 jobs:
   bump:
     runs-on: ubuntu-26.04
-    container: ghcr.io/gaato/moonbit:0.10.22-124d61d05
+    container: ghcr.io/gaato/moonbit:1.0.0-rc2-ca74ebe6d
     permissions:
       contents: write
     outputs:
